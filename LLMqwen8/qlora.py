@@ -7,7 +7,7 @@ from peft import LoraConfig
 from trl import SFTTrainer
 from trl import SFTConfig
 
-model_name = "/home/tokusagi/tokushusagi/model/qwen38B"
+model_name = "/home/tokusagi/tokushusagi/model/qwen34B"
 
 tokenizer = AutoTokenizer.from_pretrained(model_name)
 
@@ -23,7 +23,7 @@ model = AutoModelForCausalLM.from_pretrained(
 
 dataset = load_dataset(
     "json",
-    data_files="train.jsonl"
+    data_files="/home/tokusagi/tokushusagi/LLMqwen8/train_stratified.jsonl"
 )
 
 peft_config = LoraConfig(
@@ -41,7 +41,7 @@ peft_config = LoraConfig(
 training_args = SFTConfig(
     output_dir="./scam_lora",
     num_train_epochs=3,
-    per_device_train_batch_size=2,
+    per_device_train_batch_size=1,
     gradient_accumulation_steps=8,
     learning_rate=2e-4,
     logging_steps=10,
