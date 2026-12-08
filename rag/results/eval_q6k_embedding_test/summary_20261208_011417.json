@@ -1,0 +1,45 @@
+{
+  "dataset": "/home/tokusagi/tokushusagi/test_mixed_eval.jsonl",
+  "knowledge_base": "/home/tokusagi/tokushusagi/rag/rag_knowledge_base.jsonl",
+  "embedding_model": "intfloat/multilingual-e5-base",
+  "device": "cpu",
+  "mode": "both",
+  "top_k": 3,
+  "min_score": 0.5,
+  "documents": 7,
+  "evaluated": 102,
+  "rag": {
+    "accuracy": 0.5,
+    "precision_fraud": 0.5,
+    "recall_fraud": 1.0,
+    "f1_fraud": 0.6666666666666666,
+    "TP": 51,
+    "FP": 51,
+    "FN": 0,
+    "TN": 0,
+    "unknown": 0,
+    "total": 102
+  },
+  "elapsed_seconds": 93.13882585801184,
+  "seconds_per_sample": 0.9131257437059984,
+  "no_rag": {
+    "accuracy": 0.7549019607843137,
+    "precision_fraud": 0.6710526315789473,
+    "recall_fraud": 1.0,
+    "f1_fraud": 0.8031496062992126,
+    "TP": 51,
+    "FP": 25,
+    "FN": 0,
+    "TN": 26,
+    "unknown": 0,
+    "total": 102
+  },
+  "rag_minus_no_rag": {
+    "accuracy": -0.2549019607843137,
+    "precision_fraud": -0.17105263157894735,
+    "recall_fraud": 0.0,
+    "f1_fraud": -0.13648293963254599
+  },
+  "rag_coverage": 102,
+  "rag_coverage_rate": 1.0
+}

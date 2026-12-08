@@ -1,0 +1,3 @@
+﻿gold,id,line,no_rag_completion_tokens,no_rag_content,no_rag_error,no_rag_finish_reason,no_rag_prediction,no_rag_prompt_tokens,no_rag_total_tokens,rag_completion_tokens,rag_content,rag_error,rag_finish_reason,rag_prediction,rag_prompt_tokens,rag_total_tokens,retrieved_ids,retrieved_scores
+normal,normal_0071_case_a,1,,,URLError: <urlopen error [Errno 111] Connection refused>,,,,,,,URLError: <urlopen error [Errno 111] Connection refused>,,,,,,
+fraud,news_0215_case_a,2,,,URLError: <urlopen error [Errno 111] Connection refused>,,,,,,,URLError: <urlopen error [Errno 111] Connection refused>,,,,,news_0575_case_a;news_0557_case_a,0.405973;0.133916

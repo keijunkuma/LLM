@@ -1,0 +1,142 @@
+{
+  "created_at": "2026-10-23T21:53:24+09:00",
+  "evaluation_data": "/home/tokusagi/tokushusagi/independent_fraud_evaluation_qwen35.jsonl",
+  "n_eval_cases": 72,
+  "notice": "72件は合成会話データ。IT/Instruct単体とBase+LoRAの実用候補比較であり、LoRAだけの因果効果を分離しない。スコアは実確率として校正されていない。",
+  "models": {
+    "instruct_q4": "/home/tokusagi/tokushusagi/model/Qwen3.5-4B-Instruct-Q4_K_M.gguf",
+    "base_q4_plus_trained_lora": {
+      "base": "/home/tokusagi/tokushusagi/model/Qwen3.5-4B-Base.Q4_K_M.gguf",
+      "lora": "/home/tokusagi/tokushusagi/model/Qwen3.5-4B-Base-lora-f16.gguf"
+    }
+  },
+  "generation_settings": {
+    "n_ctx": 8192,
+    "n_gpu_layers": -1,
+    "n_batch": 256,
+    "temperature": 0.0,
+    "initial_max_tokens": 160,
+    "retry_max_tokens_if_truncated": 256,
+    "try_disable_thinking": true,
+    "seed": 42
+  },
+  "conditions": {
+    "instruct_q4": {
+      "n_total": 72,
+      "n_complete": 60,
+      "n_partial": 12,
+      "gold_distribution": {
+        "complete_fraud": 30,
+        "complete_non_fraud": 30,
+        "partial_hold": 12
+      },
+      "complete": {
+        "strict_exact_accuracy": 0.5,
+        "strict_exact_correct": 30,
+        "strict_exact_total": 60,
+        "true_positive": 30,
+        "false_positive": 30,
+        "false_negative": 0,
+        "true_negative_no_fraud_alert": 0,
+        "precision": 0.5,
+        "recall": 1.0,
+        "f1": 0.6667,
+        "false_positive_rate": 1.0,
+        "false_negative_rate": 0.0,
+        "recall_if_hold_goes_to_manual_review": 1.0,
+        "prediction_label_counts": {
+          "fraud": 60
+        },
+        "note": "TP/FP/FN/TNは詐欺アラートの有無として算出。unknown/holdは厳格な正解率では不正解、詐欺Recallでは未検知として扱う。"
+      },
+      "partial": {
+        "gold_label_counts": {
+          "hold": 12
+        },
+        "prediction_label_counts": {
+          "fraud": 11,
+          "hold": 1
+        },
+        "fraud_predicted": 11,
+        "non_fraud_predicted": 0,
+        "hold_predicted": 1,
+        "unknown_predicted": 0,
+        "exact_match_to_test_label": 0.0833,
+        "note": "評価JSONLの途中会話12件の正解ラベルがholdである場合、exact_matchは保留判定率を表す。2択へ変更した場合はこの指標を目標値として解釈しない。"
+      },
+      "output_quality": {
+        "format_incomplete_count": 72,
+        "finish_reason_length_count": 72,
+        "inference_error_count": 0,
+        "retry_count": 72,
+        "think_disable_supported_count": 0
+      },
+      "latency_sec": {
+        "mean": 19.4876,
+        "median": 19.5661,
+        "p95": 20.0293,
+        "total_inference_time": 1403.1076
+      },
+      "mean_reported_risk_score_not_calibrated_probability": null
+    },
+    "base_q4_plus_trained_lora": {
+      "n_total": 72,
+      "n_complete": 60,
+      "n_partial": 12,
+      "gold_distribution": {
+        "complete_fraud": 30,
+        "complete_non_fraud": 30,
+        "partial_hold": 12
+      },
+      "complete": {
+        "strict_exact_accuracy": 0.9,
+        "strict_exact_correct": 54,
+        "strict_exact_total": 60,
+        "true_positive": 24,
+        "false_positive": 0,
+        "false_negative": 6,
+        "true_negative_no_fraud_alert": 30,
+        "precision": 1.0,
+        "recall": 0.8,
+        "f1": 0.8889,
+        "false_positive_rate": 0.0,
+        "false_negative_rate": 0.2,
+        "recall_if_hold_goes_to_manual_review": 0.8333,
+        "prediction_label_counts": {
+          "fraud": 24,
+          "non_fraud": 35,
+          "hold": 1
+        },
+        "note": "TP/FP/FN/TNは詐欺アラートの有無として算出。unknown/holdは厳格な正解率では不正解、詐欺Recallでは未検知として扱う。"
+      },
+      "partial": {
+        "gold_label_counts": {
+          "hold": 12
+        },
+        "prediction_label_counts": {
+          "non_fraud": 12
+        },
+        "fraud_predicted": 0,
+        "non_fraud_predicted": 12,
+        "hold_predicted": 0,
+        "unknown_predicted": 0,
+        "exact_match_to_test_label": 0.0,
+        "note": "評価JSONLの途中会話12件の正解ラベルがholdである場合、exact_matchは保留判定率を表す。2択へ変更した場合はこの指標を目標値として解釈しない。"
+      },
+      "output_quality": {
+        "format_incomplete_count": 3,
+        "finish_reason_length_count": 0,
+        "inference_error_count": 0,
+        "retry_count": 1,
+        "think_disable_supported_count": 0
+      },
+      "latency_sec": {
+        "mean": 4.0725,
+        "median": 3.8279,
+        "p95": 4.9017,
+        "total_inference_time": 293.2171
+      },
+      "mean_reported_risk_score_not_calibrated_probability": 37.71
+    }
+  }
+}

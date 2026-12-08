@@ -1,0 +1,71 @@
+{
+  "created_at": "2026-10-20T17:04:48+00:00",
+  "test_jsonl": "/home/tokusagi/tokushusagi/independent_fraud_evaluation_qwen35.jsonl",
+  "notice": "Test cases are synthetic; these metrics are pipeline-development indicators, not real-world performance estimates.",
+  "settings": {
+    "n_ctx": 8192,
+    "n_gpu_layers": -1,
+    "temperature": 0.0,
+    "max_tokens": 256,
+    "seed": 42
+  },
+  "conditions": {
+    "base_q4": {
+      "n_total": 72,
+      "n_complete": 60,
+      "n_partial": 12,
+      "complete_confusion_counts": {
+        "true_fraud_pred_fraud": 25,
+        "true_fraud_pred_not_fraud_or_hold": 5,
+        "true_nonfraud_pred_fraud": 5,
+        "true_nonfraud_pred_nonfraud_or_hold": 25,
+        "predicted_hold_on_complete": 0,
+        "unparsed_on_complete": 7
+      },
+      "complete_accuracy_strict": 0.8,
+      "fraud_precision_strict": 0.8333,
+      "fraud_recall_strict": 0.8333,
+      "fraud_f1_strict": 0.8333,
+      "false_positive_rate": 0.1667,
+      "false_negative_rate_strict": 0.1667,
+      "fraud_recall_if_hold_triggers_manual_review": 0.8333,
+      "hold_rate_on_complete": 0.0,
+      "partial_expected_hold_rate": 0.0833,
+      "partial_predicted_fraud_count": 10,
+      "mean_reported_risk_score_not_calibrated_probability": 47.2,
+      "latency_mean_sec": 7.0554,
+      "latency_p50_sec": 5.9733,
+      "latency_p95_sec": 11.8301,
+      "total_inference_sec": 507.9891
+    },
+    "lora_q4": {
+      "n_total": 72,
+      "n_complete": 60,
+      "n_partial": 12,
+      "complete_confusion_counts": {
+        "true_fraud_pred_fraud": 24,
+        "true_fraud_pred_not_fraud_or_hold": 6,
+        "true_nonfraud_pred_fraud": 0,
+        "true_nonfraud_pred_nonfraud_or_hold": 30,
+        "predicted_hold_on_complete": 1,
+        "unparsed_on_complete": 0
+      },
+      "complete_accuracy_strict": 0.9,
+      "fraud_precision_strict": 1.0,
+      "fraud_recall_strict": 0.8,
+      "fraud_f1_strict": 0.8889,
+      "false_positive_rate": 0.0,
+      "false_negative_rate_strict": 0.2,
+      "fraud_recall_if_hold_triggers_manual_review": 0.8333,
+      "hold_rate_on_complete": 0.0167,
+      "partial_expected_hold_rate": 0.0,
+      "partial_predicted_fraud_count": 0,
+      "mean_reported_risk_score_not_calibrated_probability": 37.71,
+      "latency_mean_sec": 3.9201,
+      "latency_p50_sec": 3.8144,
+      "latency_p95_sec": 4.8154,
+      "total_inference_sec": 282.2503
+    }
+  },
+  "condition_errors": {}
+}

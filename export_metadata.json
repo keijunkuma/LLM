@@ -1,0 +1,4 @@
+{
+  "base_model": "Qwen/Qwen3.5-4B-Base",
+  "source_checkpoint": "/home/tokusagi/.unsloth/studio/outputs/Qwen_Qwen3.5-4B-Base__project-zenbusagi_1795481474"
+}

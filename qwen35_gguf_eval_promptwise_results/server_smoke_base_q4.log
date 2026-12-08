@@ -1,0 +1,31 @@
+0.02.408.160 I srv  llama_server: initializing ...
+0.02.408.172 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.02.409.456 W srv  llama_server: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+0.02.411.352 I srv    load_model: loading model '/home/tokusagi/tokushusagi/model/Qwen3.5-4B-Base.Q4_K_M.gguf'
+0.02.999.631 W model has unused tensor blk.32.attn_norm.weight (size = 10240 bytes) -- ignoring
+0.02.999.645 W model has unused tensor blk.32.post_attention_norm.weight (size = 10240 bytes) -- ignoring
+0.02.999.650 W model has unused tensor blk.32.attn_q.weight (size = 11796480 bytes) -- ignoring
+0.02.999.652 W model has unused tensor blk.32.attn_k.weight (size = 1474560 bytes) -- ignoring
+0.02.999.653 W model has unused tensor blk.32.attn_v.weight (size = 2150400 bytes) -- ignoring
+0.02.999.660 W model has unused tensor blk.32.attn_output.weight (size = 5898240 bytes) -- ignoring
+0.02.999.662 W model has unused tensor blk.32.attn_q_norm.weight (size = 1024 bytes) -- ignoring
+0.02.999.663 W model has unused tensor blk.32.attn_k_norm.weight (size = 1024 bytes) -- ignoring
+0.02.999.665 W model has unused tensor blk.32.ffn_gate.weight (size = 13271040 bytes) -- ignoring
+0.02.999.667 W model has unused tensor blk.32.ffn_down.weight (size = 19353600 bytes) -- ignoring
+0.02.999.669 W model has unused tensor blk.32.ffn_up.weight (size = 13271040 bytes) -- ignoring
+0.02.999.672 W model has unused tensor blk.32.nextn.eh_proj.weight (size = 7372800 bytes) -- ignoring
+0.02.999.674 W model has unused tensor blk.32.nextn.enorm.weight (size = 10240 bytes) -- ignoring
+0.02.999.676 W model has unused tensor blk.32.nextn.hnorm.weight (size = 10240 bytes) -- ignoring
+0.02.999.682 W model has unused tensor blk.32.nextn.shared_head_norm.weight (size = 10240 bytes) -- ignoring
+0.03.783.435 I cmn          init: llama threadpool init, n_threads = 20
+0.03.889.189 I srv    load_model: initializing, n_slots = 4, n_ctx_slot = 8192, kv_unified = 'true'
+0.03.893.292 I srv  llama_server: model loaded
+0.03.893.301 I srv  llama_server: listening on http://127.0.0.1:8091
+0.04.011.352 I slot get_availabl: id  3 | task -1 | selected slot by LRU, t_last = -1
+0.04.011.487 I slot launch_slot_: id  3 | task 0 | processing task, is_child = 0
+0.04.803.821 I slot print_timing: id  3 | task 0 | prompt eval time =     119.24 ms /   327 tokens (    0.36 ms per token,  2742.32 tokens per second)
+0.04.803.824 I slot print_timing: id  3 | task 0 |        eval time =     673.05 ms /    44 tokens (   15.65 ms per token,    63.89 tokens per second)
+0.04.803.825 I slot print_timing: id  3 | task 0 |       total time =     792.30 ms /   371 tokens
+0.04.803.829 I slot print_timing: id  3 | task 0 |    graphs reused =         43
+0.04.803.868 I slot      release: id  3 | task 0 | stop processing: n_tokens = 370, truncated = 0
+0.04.806.187 I srv    operator(): operator(): cleaning up before exit...

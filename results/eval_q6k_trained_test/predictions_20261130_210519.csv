@@ -1,0 +1,15 @@
+﻿content,correct,generation_per_second,gold,line,prediction,prompt_per_second,prompt_tokens,tokens_predicted,truncated
+"
+
+<think>
+
+</think>
+
+normal",True,16.312237984677374,normal,1,normal,422.30216989470136,183,7,False
+"
+
+<think>
+
+</think>
+
+fraud",True,21.54283639139025,fraud,2,fraud,487.759863954546,185,8,False

@@ -1,0 +1,30 @@
+{
+  "data": "/home/tokusagi/tokushusagi/test_mixed_eval.jsonl",
+  "endpoint": "http://127.0.0.1:18082/v1/chat/completions",
+  "model_alias": "Qwen3.5-4B-ZenSagi",
+  "thinking_enabled": false,
+  "max_tokens": 32,
+  "total": 102,
+  "label_counts": {
+    "normal": 51,
+    "fraud": 51
+  },
+  "TP": 50,
+  "FP": 11,
+  "FN": 1,
+  "TN": 40,
+  "unknown_predictions": 0,
+  "correct": 90,
+  "accuracy": 0.8823529411764706,
+  "precision_fraud": 0.819672131147541,
+  "recall_fraud": 0.9803921568627451,
+  "f1_fraud": 0.8928571428571428,
+  "elapsed_seconds": 39.97167658805847,
+  "mean_seconds_per_case": 0.3918791822358674,
+  "text_field_counts": {
+    "conversation": 102
+  },
+  "label_field_counts": {
+    "gold_label": 102
+  }
+}

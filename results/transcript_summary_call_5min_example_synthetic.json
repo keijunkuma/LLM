@@ -1,0 +1,53 @@
+{
+  "created_at": "2026-10-20T16:35:18+00:00",
+  "transcript_file_name": "call_5min_example_synthetic.txt",
+  "transcript_chars": 1284,
+  "transcript_lines": 33,
+  "checkpoints": [
+    {
+      "checkpoint": "01:00",
+      "lines": 8,
+      "chars": 302
+    },
+    {
+      "checkpoint": "02:00",
+      "lines": 14,
+      "chars": 536
+    },
+    {
+      "checkpoint": "03:00",
+      "lines": 21,
+      "chars": 838
+    },
+    {
+      "checkpoint": "04:00",
+      "lines": 27,
+      "chars": 1063
+    },
+    {
+      "checkpoint": "04:55",
+      "lines": 33,
+      "chars": 1283
+    }
+  ],
+  "conditions": {
+    "base_q4": {
+      "n_checkpoints": 5,
+      "final_prediction": "unknown",
+      "final_score": null,
+      "mean_latency_sec": 19.8246,
+      "p95_latency_sec": 23.3001,
+      "first_high_suspicion_checkpoint": "01:00"
+    },
+    "lora_q4": {
+      "n_checkpoints": 5,
+      "final_prediction": "fraud",
+      "final_score": 95,
+      "mean_latency_sec": 10.9486,
+      "p95_latency_sec": 14.2606,
+      "first_high_suspicion_checkpoint": "02:00"
+    }
+  },
+  "condition_errors": {},
+  "privacy": "Raw transcript content is not saved in the result CSV/JSON. Keep the original transcript in a controlled location."
+}

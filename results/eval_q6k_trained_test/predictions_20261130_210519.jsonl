@@ -1,0 +1,2 @@
+{"line": 1, "gold": "normal", "prediction": "normal", "correct": true, "content": "\n\n<think>\n\n</think>\n\nnormal", "tokens_predicted": 7, "prompt_tokens": 183, "prompt_per_second": 422.30216989470136, "generation_per_second": 16.312237984677374, "truncated": false}
+{"line": 2, "gold": "fraud", "prediction": "fraud", "correct": true, "content": "\n\n<think>\n\n</think>\n\nfraud", "tokens_predicted": 8, "prompt_tokens": 185, "prompt_per_second": 487.759863954546, "generation_per_second": 21.54283639139025, "truncated": false}

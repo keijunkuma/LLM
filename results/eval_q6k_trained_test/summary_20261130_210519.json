@@ -1,0 +1,26 @@
+{
+  "data": "/home/tokusagi/tokushusagi/test_mixed_eval.jsonl",
+  "endpoint": "http://127.0.0.1:18082/completion",
+  "total": 2,
+  "label_counts": {
+    "normal": 1,
+    "fraud": 1
+  },
+  "TP": 1,
+  "FP": 0,
+  "FN": 0,
+  "TN": 1,
+  "unknown_predictions": 0,
+  "accuracy": 1.0,
+  "precision_fraud": 1.0,
+  "recall_fraud": 1.0,
+  "f1_fraud": 1.0,
+  "elapsed_seconds": 1.5228216648101807,
+  "mean_seconds_per_case": 0.7614108324050903,
+  "text_field_counts": {
+    "conversation": 2
+  },
+  "label_field_counts": {
+    "gold_label": 2
+  }
+}

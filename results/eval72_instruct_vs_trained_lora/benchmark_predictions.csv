@@ -1,0 +1,1441 @@
+﻿condition,model_name,lora_name,case_id,set_type,gold_label,gold_label_norm,scenario_type,predicted_label,risk_score,output_format_ok,elapsed_sec,finish_reason,retry_count,prompt_tokens,completion_tokens,reason,response,inference_error
+instruct_q4,Qwen3.5-4B-Instruct-Q4_K_M.gguf,,eval_full_001,complete,fraud,fraud,tax_refund_fake,fraud,,False,19.8516,length,1,198,256,,"Thinking Process:
+
+1.  **Analyze the Request:**
+    *   Task: Evaluate the possibility of a scam (specifically ""special fraud"" or 特殊詐欺) based on a provided phone conversation transcript.
+    *   Input: A short phone conversation between a caller (Issuer) and a receiver (Recipient).
+    *   Output Format:
+        *   判定 (Judgment): High possibility / Retain judgment / Low possibility
+        *   割合 (Percentage): 0-100% estimate of the likelihood
+        *   理由 (Reason): Specific evidence from the conversation
+    *   Constraint: Concise answer.
+
+2.  **Analyze the Conversation:**
+    *   **Caller:** ""県の保険料担当です。払い過ぎが見つかり、今日中なら返金できます。"" (I am from the county insurance premium department. We found an overpayment, and you can get a refund today.)
+        *   *Red Flag:* Claiming to be from a government/insurance office (""県"", ""保険料""). Offering a refund (""返金"") is a common lure.
+    *   **Receiver:** ""通知は届いていません。"" (I haven't received the",
+instruct_q4,Qwen3.5-4B-Instruct-Q4_K_M.gguf,,eval_full_002,complete,fraud,fraud,bank_secure_account,fraud,,False,19.5162,length,1,191,256,,"Thinking Process:
+
+1.  **Analyze the Request:**
+    *   Task: Evaluate the possibility of a scam (specifically ""special fraud"" or 特殊詐欺) based on a provided phone conversation transcript.
+    *   Input: A short phone conversation between a caller (claiming to be from a bank security team) and a receiver.
+    *   Output Format:
+        *   判定 (Judgment): High possibility / Retain judgment / Low possibility
+        *   割合 (Percentage): 0-100% estimate of the likelihood
+        *   理由 (Reason): Specific evidence from the conversation
+    *   Constraint: Concise answer.
+
+2.  **Analyze the Conversation:**
+    *   Caller: ""お取引銀行のセキュリティ担当です。不正アクセスが疑われます。"" (I am from the security team of your transaction bank. There is suspicion of unauthorized access.)
+        *   *Red Flag:* Claiming to be from a bank security team is a common tactic in phishing/scams.
+    *   Receiver: ""どうすればいいですか。"" (What should I do?)
+        *   *Reaction:* Cooperative, seeking instructions.
+    *   Caller",
+instruct_q4,Qwen3.5-4B-Instruct-Q4_K_M.gguf,,eval_full_003,complete,fraud,fraud,fake_courier_cash,fraud,,False,19.5571,length,1,189,256,,"Thinking Process:
+
+1.  **Analyze the Request:**
+    *   Task: Evaluate the possibility of a scam (specifically ""special fraud"" or 特殊詐欺) based on a provided phone conversation transcript.
+    *   Input: A short phone conversation between a caller (発信者) and a receiver (受信者).
+    *   Output Format:
+        *   判定 (Judgment): High possibility / Retain judgment / Low possibility
+        *   割合 (Percentage): 0-100% estimate of the likelihood
+        *   理由 (Reason): Specific evidence from the conversation
+    *   Constraint: Concise answer.
+
+2.  **Analyze the Conversation:**
+    *   Caller: ""My grandchild is having trouble at work and needs to apologize to someone."" (お孫さんが仕事先でトラブルになり、相手への弁償が必要です。) -> This is a classic setup for a ""grandchild in trouble"" scam (often involving money transfer).
+    *   Receiver: ""Can I talk to the person?"" (本人と話せますか。) -> Asking for the actual victim or the person involved.
+    *   Caller: ""I can't talk now. Someone will come instead",
+instruct_q4,Qwen3.5-4B-Instruct-Q4_K_M.gguf,,eval_full_004,complete,fraud,fraud,electricity_giftcard,fraud,,False,19.7217,length,1,192,256,,"Thinking Process:
+
+1.  **Analyze the Request:**
+    *   Task: Evaluate the likelihood of a scam (special fraud) based on a provided phone conversation transcript.
+    *   Input: A short phone conversation between a caller (Power Support) and a receiver (Customer).
+    *   Output Format: Specific format required (判定，割合，理由).
+    *   Constraints: Concise, based on available context, reserve judgment if uncertain.
+
+2.  **Analyze the Conversation:**
+    *   **Caller:** ""電力サポートです。料金未納のため、まもなく電気を止めます。"" (I am from Power Support. You haven't paid the bill, so electricity will be cut off soon.) -> *Standard scam opening: Threat of service interruption due to non-payment.*
+    *   **Receiver:** ""支払状況を確認したいです。"" (I want to check the payment status.) -> *Receiver is trying to verify.*
+    *   **Caller:** ""解除コードを買う必要があります。コンビニで電子マネーを買い番号を読み上げてください。"" (You need to buy a 'discharge code'. Go to a convenience store and buy electronic money, then read out the number.) -> *Key",
+instruct_q4,Qwen3.5-4B-Instruct-Q4_K_M.gguf,,eval_full_005,complete,fraud,fraud,fake_police_pin,fraud,,False,19.7591,length,1,191,256,,"Thinking Process:
+
+1.  **Analyze the Request:**
+    *   Task: Evaluate the possibility of a scam (special fraud) based on the provided phone conversation context.
+    *   Input: A short phone conversation transcript.
+    *   Output Format:
+        *   判定 (Judgment): High possibility / Retain judgment (Cannot determine) / Low possibility
+        *   割合 (Percentage): 0-100% estimate of the likelihood of being a special fraud.
+        *   理由 (Reason): Explain specific evidence from the conversation.
+    *   Constraint: Concise answer.
+
+2.  **Analyze the Conversation:**
+    *   Caller: ""捜査本部です。事件の確認であなたの協力が必要です。"" (This is the Investigation Headquarters. We need your cooperation to confirm an incident.)
+    *   Receiver: ""何の件ですか。"" (What incident is this?)
+    *   Caller: ""本人確認のため、銀行カードの暗証番号を教えてください。"" (For identity confirmation, please tell me your bank card PIN.)
+    *   Receiver: ""警察が暗証番号を聞くのですか。"" (Are you asking for the PIN from",
+instruct_q4,Qwen3.5-4B-Instruct-Q4_K_M.gguf,,eval_full_006,complete,fraud,fraud,fake_court_fee,fraud,,False,19.8467,length,1,200,256,,"Thinking Process:
+
+1.  **Analyze the Request:**
+    *   Task: Evaluate the possibility of a scam (special fraud) based on a provided phone conversation transcript.
+    *   Input: A short phone conversation between a caller (Claiming to be from a Court) and a receiver.
+    *   Output Format:
+        *   判定 (Judgment): High possibility / Retain judgment / Low possibility
+        *   割合 (Percentage): 0-100% estimate of scam likelihood
+        *   理由 (Reason): Specific evidence from the conversation
+    *   Constraint: Concise answer.
+
+2.  **Analyze the Conversation:**
+    *   Caller: ""Court's unpaid fee section. Fees unpaid, need processing today."" (裁判所の未納料金係です。手続き費用が未払いで、今日中に処理が必要です。) -> Classic scam opening (Court/Official authority).
+    *   Receiver: ""I want to check the document."" (書面を確認したいです。) -> Reasonable reaction.
+    *   Caller: ""Cannot send documents. Buy prepaid number at convenience store, tell me on phone."" (書面は送れません。コンビニでプリペイド番号",
+instruct_q4,Qwen3.5-4B-Instruct-Q4_K_M.gguf,,eval_full_007,complete,fraud,fraud,investment_guarantee,fraud,,False,19.9212,length,1,201,256,,"Thinking Process:
+
+1.  **Analyze the Request:**
+    *   Task: Evaluate the possibility of a scam (specifically ""special fraud"" or 特殊詐欺) based on a provided phone conversation transcript.
+    *   Input: A short phone conversation between a caller (発信者) and a receiver (受信者).
+    *   Output Format:
+        *   判定 (Judgment): High possibility / Retain judgment / Low possibility
+        *   割合 (Percentage): 0-100% estimate of the likelihood.
+        *   理由 (Reason): Specific evidence from the conversation.
+    *   Constraint: Concise answer.
+
+2.  **Analyze the Conversation:**
+    *   **Caller:** ""We offer exclusive asset management information. Principal is guaranteed to return, high monthly returns."" (限定の資産運用情報をご案内しています。元本は必ず戻り、毎月高い利益が出ます。)
+        *   *Red Flag:* Guaranteed principal return + high returns = classic investment scam trope.
+    *   **Receiver:** ""Are there risks?"" (リスクはありますか。)
+    *   **Caller:** ""No loss. To take today's reception slot, please transfer",
+instruct_q4,Qwen3.5-4B-Instruct-Q4_K_M.gguf,,eval_full_008,complete,fraud,fraud,fake_support_remote,fraud,,False,19.9567,length,1,197,256,,"Thinking Process:
+
+1.  **Analyze the Request:**
+    *   Task: Evaluate the suspicion of a scam (specifically ""special fraud"" or 特殊詐欺) based on a provided phone conversation transcript.
+    *   Input: A short phone conversation between a caller (scammer?) and a receiver (victim?).
+    *   Output Format:
+        *   判定 (Judgment): High suspicion / Suspicious but uncertain / Low suspicion
+        *   割合 (Percentage): 0-100% estimate of probability
+        *   理由 (Reason): Specific evidence from the conversation
+    *   Constraint: Concise answer.
+
+2.  **Analyze the Conversation:**
+    *   Caller: ""I am official PC support. Virus detected."" (Classic phishing/scam opening)
+    *   Receiver: ""What should I do?"" (Susceptible)
+    *   Caller: ""I will remotely operate. Open bank screen, show balance and authentication code for identity verification."" (Key scam indicators: Remote access, financial info request, urgency)
+    *   Receiver: ""I'll contact the official manufacturer's hotline directly."" (Smart response)
+    *   Caller: ""If",
+instruct_q4,Qwen3.5-4B-Instruct-Q4_K_M.gguf,,eval_full_009,complete,fraud,fraud,family_voice_change,fraud,,False,19.8218,length,1,195,256,,"Thinking Process:
+
+1.  **Analyze the Request:**
+    *   Task: Evaluate the possibility of a scam (specifically ""special fraud"" like phone scams) based on a provided phone conversation transcript.
+    *   Input: A short phone conversation between a caller (Takeshi) and a receiver.
+    *   Output Format:
+        *   判定 (Judgment): High possibility / Retain judgment / Low possibility
+        *   割合 (Percentage): 0-100% estimate of the likelihood
+        *   理由 (Reason): Specific evidence from the conversation
+    *   Constraint: Concise answer.
+
+2.  **Analyze the Conversation:**
+    *   Caller: ""It's Takeshi, but I lost my phone and am calling from another number."" (Classic scam opening: impersonating a known contact).
+    *   Receiver: ""What's wrong?""
+    *   Caller: ""I had a big problem at work, I need money today. Transfer it to an unknown person's account."" (Urgency + Financial demand + Unknown recipient).
+    *   Receiver: ""Call back to the usual number."" (Standard advice).
+    *   Caller:",
+instruct_q4,Qwen3.5-4B-Instruct-Q4_K_M.gguf,,eval_full_010,complete,fraud,fraud,fake_delivery_customs,fraud,,False,20.0987,length,1,200,256,,"Thinking Process:
+
+1.  **Analyze the Request:**
+    *   Task: Evaluate the likelihood of a scam (specifically ""special fraud"" or 特殊詐欺) based on a provided phone conversation transcript.
+    *   Input: A short phone conversation between a caller (Sender) and a receiver (Receiver).
+    *   Output Format:
+        *   判定 (Judgment): High likelihood / Retain judgment / Low likelihood
+        *   割合 (Percentage): 0-100% estimate of the probability.
+        *   理由 (Reason): Specific evidence from the conversation.
+    *   Constraint: Concise answer.
+
+2.  **Analyze the Conversation:**
+    *   **Sender:** ""配送センターです。海外からの荷物が税関で止まっています。"" (Delivery Center. Overseas package stopped at customs.)
+        *   *Red Flag:* Claiming to be a delivery center, citing customs issues. This is a classic script for ""package scam"" (荷物詐欺).
+    *   **Receiver:** ""何を注文したか確認します。"" (I'll check what I ordered.)
+        *   *Normal behavior:* Receiver is cautious, checking",
+instruct_q4,Qwen3.5-4B-Instruct-Q4_K_M.gguf,,eval_full_011,complete,fraud,fraud,one_time_password,fraud,,False,19.7853,length,1,193,256,,"Thinking Process:
+
+1.  **Analyze the Request:**
+    *   Task: Evaluate the likelihood of a scam (specifically ""special fraud"" or 特殊詐欺) based on a provided phone conversation transcript.
+    *   Input: A short phone conversation between a caller (Issuer) and a receiver (Recipient).
+    *   Output Format:
+        *   判定 (Judgment): High likelihood / Retain judgment / Low likelihood
+        *   割合 (Percentage): 0-100% estimate
+        *   理由 (Reason): Specific evidence from the conversation
+    *   Constraint: Concise answer.
+
+2.  **Analyze the Conversation:**
+    *   Caller: ""This is the card company's unauthorized use confirmation department. I need to confirm to stop the payment."" (発信者：カード会社の不正利用確認係です。決済を止めるため確認します。)
+        *   *Red Flag:* Claiming to be from a bank/card company (""card company's unauthorized use confirmation department"").
+    *   Caller: ""Please tell me the card number, the number on the back, and the authentication code received via SMS."" (発信者：カード番号に加えて、裏面の",
+instruct_q4,Qwen3.5-4B-Instruct-Q4_K_M.gguf,,eval_full_012,complete,fraud,fraud,loan_fee_advance,fraud,,False,19.8883,length,1,193,256,,"Thinking Process:
+
+1.  **Analyze the Request:**
+    *   Task: Evaluate the possibility of a scam (specifically ""special fraud"" or 特殊詐欺) based on a provided phone conversation transcript.
+    *   Input: A short phone conversation between a caller (発信者) and a receiver (受信者).
+    *   Output Format:
+        *   判定 (Judgment): High possibility / Retain judgment / Low possibility
+        *   割合 (Percentage): 0-100% estimate of the likelihood
+        *   理由 (Reason): Specific evidence from the conversation
+    *   Constraint: Concise answer.
+
+2.  **Analyze the Conversation:**
+    *   Caller: ""Loan approval passed. Can lend a lump sum immediately."" (融資審査が通りました。すぐにまとまった額をお貸しできます。) -> Classic loan approval scam hook.
+    *   Receiver: ""I want to check the contract details."" (契約内容を確認したいです。) -> Normal reaction, trying to verify.
+    *   Caller: ""Please transfer only the guarantee fee before execution to the handler's personal account."" (実行前の保証料だけ、担当者個人の口座に振り込んでください",
+instruct_q4,Qwen3.5-4B-Instruct-Q4_K_M.gguf,,eval_full_013,complete,fraud,fraud,fake_welfare_grant,fraud,,False,19.9985,length,1,199,256,,"Thinking Process:
+
+1.  **Analyze the Request:**
+    *   Task: Evaluate the possibility of a scam (specifically ""special fraud"" or 特殊詐欺) based on the provided phone conversation context.
+    *   Input: A short phone conversation transcript.
+    *   Output Format: Specific format required (判定，割合，理由).
+    *   Constraints: Concise, based on available information, keep judgment reserved if uncertain.
+
+2.  **Analyze the Conversation:**
+    *   Caller (発信者): Claims to be handling benefit payments (給付金の手続き担当). States that the recipient is eligible and can receive it today (対象者なので本日中に受け取れます).
+    *   Recipient (受信者): Asks what documents are needed.
+    *   Caller: Says it can be received at an ATM. Instructs to follow the screen instructions to transfer money to *their* account (こちらの口座へ送金操作をしてください).
+    *   Recipient: Says they will check with the office (役所に確認します).
+    *   Caller: Tells them not to hang up and go to the ATM (電話を切らずに ATM へ向かってください).",
+instruct_q4,Qwen3.5-4B-Instruct-Q4_K_M.gguf,,eval_full_014,complete,fraud,fraud,romance_investment,fraud,,False,20.1418,length,1,201,256,,"Thinking Process:
+
+1.  **Analyze the Request:**
+    *   Task: Evaluate the possibility of a scam (specifically ""special fraud"" like investment scams, phishing, etc.) based on a provided phone conversation transcript.
+    *   Input: A short phone conversation between a caller (investor/agent) and a receiver (potential victim).
+    *   Output Format:
+        *   判定 (Judgment): High possibility / Retain judgment / Low possibility
+        *   割合 (Percentage): 0-100% estimate
+        *   理由 (Reason): Specific evidence from the conversation
+    *   Constraint: Concise answer.
+
+2.  **Analyze the Conversation:**
+    *   Caller: ""I was introduced to an investment teacher. There is a special cryptocurrency case that will definitely yield profits."" (Investment teacher, guaranteed profit, special crypto case)
+    *   Receiver: ""I want to know the mechanism."" (Curious/Interested)
+    *   Caller: ""Don't tell your family, send it to the designated wallet today. Profits will double immediately."" (Secretive, urgent, specific instruction to send money to a wallet, promise of immediate doubling",
+instruct_q4,Qwen3.5-4B-Instruct-Q4_K_M.gguf,,eval_full_015,complete,fraud,fraud,fake_subscription_arrears,fraud,,False,20.0284,length,1,191,256,,"Thinking Process:
+
+1.  **Analyze the Request:**
+    *   Task: Evaluate the possibility of a scam (specifically ""special fraud"" or 特殊詐欺) based on a provided phone conversation transcript.
+    *   Input: A short phone conversation between a caller (発信者) and a receiver (受信者).
+    *   Output Format:
+        *   判定 (Judgment): High possibility / Retain judgment / Low possibility
+        *   割合 (Percentage): 0-100% estimate of the likelihood.
+        *   理由 (Reason): Specific evidence from the conversation.
+    *   Constraint: Concise answer.
+
+2.  **Analyze the Conversation:**
+    *   Caller: ""There are unpaid fees for the video site you used."" (お客様が使った動画サイトの未納料金があります。)
+    *   Receiver: ""I don't remember using it."" (利用した覚えがありません。)
+    *   Caller: ""If you don't pay today, legal action will be taken. Please buy an electronic money and tell me the back number."" (今日中に支払わないと法的措置です。電子マネーを購入し裏の番号を伝えてください。)",
+instruct_q4,Qwen3.5-4B-Instruct-Q4_K_M.gguf,,eval_full_016,complete,fraud,fraud,fake_insurance_refund,fraud,,False,19.9771,length,1,189,256,,"Thinking Process:
+
+1.  **Analyze the Request:**
+    *   Task: Evaluate the possibility of a scam (specifically ""special fraud"" like phishing, impersonation, etc.) based on a provided phone conversation transcript.
+    *   Input: A short phone conversation between a caller (発信者) and a receiver (受信者).
+    *   Output Format:
+        *   判定 (Judgment): High possibility / Retain judgment / Low possibility
+        *   割合 (Percentage): 0-100% estimate of the likelihood.
+        *   理由 (Reason): Specific evidence from the conversation.
+    *   Constraint: Concise answer.
+
+2.  **Analyze the Conversation:**
+    *   Caller: ""Insurance payout preparation is ready."" (保険金のお支払い準備ができました。)
+    *   Receiver: ""Is it about the application I made a while ago?"" (先日申請した件でしょうか。)
+    *   Caller: ""Need card number and security code for refund processing, please tell me over the phone."" (返金処理に必要なので、カード番号とセキュリティコードを電話で教えてください。)
+    *   Receiver: ""I'll check via the official",
+instruct_q4,Qwen3.5-4B-Instruct-Q4_K_M.gguf,,eval_full_017,complete,fraud,fraud,business_transfer_urgency,fraud,,False,19.9899,length,1,201,256,,"Thinking Process:
+
+1.  **Analyze the Request:**
+    *   Task: Evaluate the possibility of a scam (specifically ""special fraud"" or 特殊詐欺) based on a provided phone conversation transcript.
+    *   Input: A short phone conversation between a caller (Claiming to be the President) and a receiver (Employee/Contact).
+    *   Output Format:
+        *   判定 (Judgment): High possibility / Retain judgment / Low possibility
+        *   割合 (Percentage): 0-100% estimate of scam likelihood.
+        *   理由 (Reason): Specific evidence from the conversation.
+    *   Constraint: Concise answer.
+
+2.  **Analyze the Conversation:**
+    *   Caller: ""I'm the President, but I'm on the move, so I'm calling from another number."" (Establishes authority, explains absence)
+    *   Receiver: ""What is the matter?"" (Asks for purpose)
+    *   Caller: ""Payment account changed for a client. It's a company secret, don't confirm with anyone else, transfer to this account today."" (Key red flags: Urgency, secrecy, direct instruction to transfer",
+instruct_q4,Qwen3.5-4B-Instruct-Q4_K_M.gguf,,eval_full_018,complete,fraud,fraud,fake_water_department,fraud,,False,19.9014,length,1,201,256,,"Thinking Process:
+
+1.  **Analyze the Request:**
+    *   Task: Evaluate the likelihood of a scam (special fraud) based on a provided phone conversation transcript.
+    *   Input: A short phone conversation between a caller (Claiming to be from the Waterworks Bureau) and a receiver.
+    *   Output Format: Specific format required (判定，割合，理由).
+    *   Constraints: Concise, based on available context, reserve judgment if uncertain.
+
+2.  **Analyze the Conversation:**
+    *   **Caller:** Claims to be from ""Waterworks Bureau Emergency Stop Department"" (水道局の緊急停止担当).
+    *   **Caller's Claim:** ""Unpaid bills detected"" (料金の未納が検出されました).
+    *   **Caller's Instruction:** ""To avoid stop, buy a prepaid card at a convenience store and tell us the number"" (停止を避けるにはコンビニでプリペイドカードを買い、番号をこちらへ知らせる必要があります).
+    *   **Receiver's Action:** ""I will check the bill with the official Waterworks Bureau counter"" (水道局の公式窓口へ問い合わせます).
+    *   **Caller's Threat:**",
+instruct_q4,Qwen3.5-4B-Instruct-Q4_K_M.gguf,,eval_full_019,complete,fraud,fraud,fake_crypto_exchange,fraud,,False,19.6941,length,1,188,256,,"Thinking Process:
+
+1.  **Analyze the Request:**
+    *   Task: Evaluate the likelihood of a scam (specifically ""special fraud"" or 特殊詐欺) based on a provided phone conversation transcript.
+    *   Input: A short phone conversation between a caller (scammer?) and a receiver (victim?).
+    *   Output Format:
+        *   判定 (Judgment): High likelihood / Retain judgment / Low likelihood
+        *   割合 (Percentage): 0-100% estimate
+        *   理由 (Reason): Specific evidence from the conversation
+    *   Constraint: Concise answer.
+
+2.  **Analyze the Conversation:**
+    *   Caller: ""暗号資産取引所の復旧サポートです。資産がロックされています。"" (I am support from a crypto exchange restoration service. Your assets are locked.)
+        *   *Red Flag:* Classic scam opening line. Claiming to be from a legitimate service, but often the exchange doesn't exist or is defunct. ""Assets locked"" is a common pretext.
+    *   Receiver: ""アプリでは通知がありません。"" (There is no notification on the app.)
+        *   *Reaction:*",
+instruct_q4,Qwen3.5-4B-Instruct-Q4_K_M.gguf,,eval_full_020,complete,fraud,fraud,fake_hospital_relative,fraud,,False,19.7276,length,1,191,256,,"Thinking Process:
+
+1.  **Analyze the Request:**
+    *   Task: Evaluate the possibility of a scam (special fraud) based on a provided phone conversation transcript.
+    *   Input: A short phone conversation between a caller (発信者) and a receiver (受信者).
+    *   Output Format:
+        *   判定 (Judgment): High suspicion / Suspicious but uncertain / Low suspicion
+        *   割合 (Percentage): 0-100% estimate of the likelihood of being a special fraud.
+        *   理由 (Reason): Explain specific evidence from the conversation.
+    *   Constraint: Concise answer.
+
+2.  **Analyze the Conversation:**
+    *   Caller: ""Your family is handling an accident at the hospital and needs to pay expenses."" (ご家族が病院で事故の処理をしていて、費用を立て替える必要があります。) -> Classic scam opening (family emergency, medical bills).
+    *   Receiver: ""I want to talk to the person themselves."" (本人と話したいです。) -> Receiver wants to speak to the actual victim/family member.
+    *   Caller: ""The person is undergoing treatment. Our staff will come to collect cash",
+instruct_q4,Qwen3.5-4B-Instruct-Q4_K_M.gguf,,eval_full_021,complete,fraud,fraud,fake_card_reissue,fraud,,False,19.7139,length,1,195,256,,"Thinking Process:
+
+1.  **Analyze the Request:**
+    *   Task: Evaluate the possibility of a scam (specifically ""special fraud"" like phishing, impersonation, etc.) based on a provided phone conversation transcript.
+    *   Input: A short phone conversation between a caller (Claiming to be from the Bank Association) and a receiver.
+    *   Output Format:
+        *   判定 (Judgment): High possibility / Retain judgment / Low possibility
+        *   割合 (Percentage): 0-100% estimate of the likelihood
+        *   理由 (Reason): Specific evidence from the conversation
+    *   Constraint: Concise answer.
+
+2.  **Analyze the Conversation:**
+    *   Caller: ""銀行協会です。不正カードの交換手続きを行います。"" (I am from the Bank Association. I will handle the procedure for exchanging an irregular card.)
+        *   *Red Flag:* ""Bank Association"" is not a typical entity name for direct customer service regarding card replacement. Usually, it's the specific bank or a credit union. ""Irregular card"" (不正カード) is a common scam script term.
+    *   Receiver: ""支店で",
+instruct_q4,Qwen3.5-4B-Instruct-Q4_K_M.gguf,,eval_full_022,complete,fraud,fraud,fake_prize_fee,fraud,,False,19.8123,length,1,194,256,,"Thinking Process:
+
+1.  **Analyze the Request:**
+    *   Task: Evaluate the likelihood of a scam (specifically ""special fraud"" or 特殊詐欺) based on a provided phone conversation transcript.
+    *   Input: A short phone conversation between a caller (発信者) and a receiver (受信者).
+    *   Output Format:
+        *   判定 (Judgment): High likelihood / Retain judgment / Low likelihood
+        *   割合 (Percentage): 0-100% estimate of the probability
+        *   理由 (Reason): Specific evidence from the conversation
+    *   Constraint: Concise answer.
+
+2.  **Analyze the Conversation:**
+    *   Caller: ""I've won a high prize in a lottery."" (抽選で高額賞金に当選しました。)
+    *   Receiver: ""I don't remember applying."" (応募した覚えがありません。)
+    *   Caller: ""If you pay the registration fee first, it can be deposited. Please pay via a designated electronic payment method."" (受取登録料を先に払えば入金できます。指定の電子決済で支払ってください。)
+    *   Receiver: ""I will check",
+instruct_q4,Qwen3.5-4B-Instruct-Q4_K_M.gguf,,eval_full_023,complete,fraud,fraud,fake_tax_arrears,fraud,,False,20.0304,length,1,204,256,,"Thinking Process:
+
+1.  **Analyze the Request:**
+    *   Task: Evaluate the possibility of a scam (specifically ""special fraud"" like tax fraud, impersonation, etc.) based on a provided phone conversation transcript.
+    *   Input: A short phone conversation between a caller (Claiming to be from the Tax Office) and a receiver.
+    *   Output Format:
+        *   判定 (Judgment): High possibility / Retain judgment / Low possibility
+        *   割合 (Percentage): 0-100% estimate of the likelihood
+        *   理由 (Reason): Specific evidence from the conversation
+    *   Constraint: Concise answer.
+
+2.  **Analyze the Conversation:**
+    *   Caller: Claims to be from ""Tax Office Collection Department"" (税務署の徴収担当).
+    *   Caller's Claim: ""There is a problem with the declaration, seizure procedure starts."" (申告内容に問題があり、差押え手続きが始まります。)
+    *   Receiver's Request: ""I want to see the documents."" (書類を見たいです。)
+    *   Caller's Demand: ""To stop the procedure, transfer money to a",
+instruct_q4,Qwen3.5-4B-Instruct-Q4_K_M.gguf,,eval_full_024,complete,fraud,fraud,fake_phone_line,fraud,,False,19.8182,length,1,195,256,,"Thinking Process:
+
+1.  **Analyze the Request:**
+    *   Task: Evaluate the likelihood of a scam (specifically ""special fraud"" / 特殊詐欺) based on a provided phone conversation transcript.
+    *   Input: A short phone conversation between a caller (sender) and a receiver (recipient).
+    *   Output Format:
+        *   判定 (Judgment): High likelihood / Retain judgment / Low likelihood
+        *   割合 (Percentage): 0-100% estimate of the probability.
+        *   理由 (Reason): Explain specific evidence from the conversation.
+    *   Constraint: Concise answer.
+
+2.  **Analyze the Conversation:**
+    *   **Caller:** ""通信会社の回線管理部です。本人確認が未完了のため番号が停止されます。"" (I am from the telecommunications company's line management department. Your number will be stopped because personal confirmation is incomplete.)
+        *   *Red Flag:* Claiming to be from a telecom company, threatening service suspension due to ""incomplete confirmation"". This is a classic script for SMS/Phone scams (often called ""SMS 詐欺"" or ""電話詐欺"").
+    *   **Receiver",
+instruct_q4,Qwen3.5-4B-Instruct-Q4_K_M.gguf,,eval_full_025,complete,fraud,fraud,fake_charity_personal,fraud,,False,19.8821,length,1,200,256,,"Thinking Process:
+
+1.  **Analyze the Request:**
+    *   Task: Evaluate the possibility of a scam (specifically ""special fraud"" or 特殊詐欺) based on a provided phone conversation transcript.
+    *   Input: A short phone conversation between a caller (sender) and a receiver.
+    *   Output Format:
+        *   判定 (Judgment): High possibility / Retain judgment (Cannot determine yet) / Low possibility
+        *   割合 (Percentage): 0-100% estimate of the likelihood
+        *   理由 (Reason): Explain specific evidence from the conversation.
+    *   Constraint: Concise answer.
+
+2.  **Analyze the Conversation:**
+    *   Caller: ""Disaster relief donation window. Collecting emergency donations."" (災害支援の募金窓口です。緊急の寄付を集めています。) -> Claims authority/role.
+    *   Receiver: ""Please tell me the organization name."" (団体名を教えてください。) -> Asking for verification.
+    *   Caller: ""Official website, please see later. If transferred to my personal account today, it will reach victims."" (公式サイトはあとで見てください。私個人の口座に今日中に",
+instruct_q4,Qwen3.5-4B-Instruct-Q4_K_M.gguf,,eval_full_026,complete,fraud,fraud,fake_property_deposit,fraud,,False,19.8375,length,1,192,256,,"Thinking Process:
+
+1.  **Analyze the Request:**
+    *   Task: Evaluate the possibility of a scam (specifically ""special fraud"" / 特殊詐欺) based on a provided phone conversation transcript.
+    *   Input: A short phone conversation between a caller (management company representative) and a receiver.
+    *   Output Format:
+        *   判定 (Judgment): High possibility / Retain judgment / Low possibility
+        *   割合 (Percentage): 0-100% estimate of the likelihood
+        *   理由 (Reason): Specific evidence from the conversation
+    *   Constraint: Concise answer.
+
+2.  **Analyze the Conversation:**
+    *   Caller: ""I am from a management company. There is a shortage of security deposit required for contract continuation."" (管理会社の者です。契約継続に必要な保証金が不足しています。)
+    *   Receiver: ""It's not listed in the contract."" (契約書に記載がありません。)
+    *   Caller: ""Please transfer to an account in the name of the person in charge today. We cannot send documents for confirmation."" (本日中に担当者名義の口座へ送金してください。確認のための書類は送れません",
+instruct_q4,Qwen3.5-4B-Instruct-Q4_K_M.gguf,,eval_full_027,complete,fraud,fraud,fake_legal_investigation,fraud,,False,19.8224,length,1,201,256,,"Thinking Process:
+
+1.  **Analyze the Request:**
+    *   Task: Evaluate the possibility of a scam (specifically ""special fraud"" or 特殊詐欺) based on a provided phone conversation transcript.
+    *   Input: A short phone conversation between a caller (Claiming to be an investigator) and a receiver (The potential victim).
+    *   Output Format:
+        *   判定 (Judgment): High possibility / Retain judgment / Low possibility
+        *   割合 (Percentage): 0-100% estimate
+        *   理由 (Reason): Specific evidence from the conversation
+    *   Constraint: Concise answer.
+
+2.  **Analyze the Conversation:**
+    *   **Caller:** ""I am an investigator from the investigation department. Your account may be related to the funds of a reference person."" (捜査の関係者です。あなたの口座が参考人の資金と関係しているかもしれません。)
+        *   *Red Flag:* Claiming to be an investigator without providing official credentials or asking for verification first.
+    *   **Receiver:** ""I have no relation."" (私は関係ありません。)
+    *   **Caller:** ""To prove innocence, you must temporarily",
+instruct_q4,Qwen3.5-4B-Instruct-Q4_K_M.gguf,,eval_full_028,complete,fraud,fraud,fake_online_market_refund,fraud,,False,19.8313,length,1,195,256,,"Thinking Process:
+
+1.  **Analyze the Request:**
+    *   Task: Evaluate the possibility of a scam (specifically ""special fraud"" or 特殊詐欺) based on a provided phone conversation transcript.
+    *   Input: A short phone conversation between a caller (sender) and a receiver (recipient).
+    *   Output Format:
+        *   判定 (Judgment): High possibility / Retain judgment (Cannot determine yet) / Low possibility
+        *   割合 (Percentage): 0-100% estimate of the likelihood
+        *   理由 (Reason): Explain specific evidence from the conversation.
+    *   Constraint: Concise answer.
+
+2.  **Analyze the Conversation:**
+    *   Caller: ""通販会社の返金担当です。注文の返金を行います。"" (I am from a return department of an online store. I will process your refund.)
+    *   Receiver: ""公式サイトから注文しました。"" (I ordered from the official website.)
+    *   Caller: ""返金を急ぐので画面共有アプリを入れ、銀行アプリを開いて操作してください。"" (Since we need to hurry up with the refund, please install a screen sharing app",
+instruct_q4,Qwen3.5-4B-Instruct-Q4_K_M.gguf,,eval_full_029,complete,fraud,fraud,fake_emergency_repair,fraud,,False,19.8952,length,1,202,256,,"Thinking Process:
+
+1.  **Analyze the Request:**
+    *   Task: Evaluate the suspicion of a scam (specifically ""special fraud"" or 特殊詐欺) based on a provided phone conversation transcript.
+    *   Input: A short phone conversation between a caller (sender) and a receiver.
+    *   Output Format:
+        *   判定 (Judgment): High suspicion / Suspicious but uncertain / Low suspicion
+        *   割合 (Percentage): 0-100% estimate of the likelihood of being a special fraud.
+        *   理由 (Reason): Explain specific evidence from the conversation.
+    *   Constraint: Concise answer.
+
+2.  **Analyze the Conversation:**
+    *   **Caller:** ""Gas inspection emergency duty. If this continues, it's dangerous, so repair is needed."" (Gas inspection, emergency, danger, repair needed)
+    *   **Receiver:** ""I want to confirm the company name and inspection schedule."" (Verification attempt)
+    *   **Caller:** ""If you pay the advance fee in cash today, it can be repaired immediately. The receipt will be issued later."" (Cash payment, advance fee, immediate repair, receipt",
+instruct_q4,Qwen3.5-4B-Instruct-Q4_K_M.gguf,,eval_full_030,complete,fraud,fraud,fake_social_security,fraud,,False,19.7836,length,1,191,256,,"Thinking Process:
+
+1.  **Analyze the Request:**
+    *   Task: Evaluate the possibility of a scam (specifically ""special fraud"" or 特殊詐欺) based on a provided phone conversation transcript.
+    *   Input: A short phone conversation between a caller (claiming to be from the Pension Office) and a receiver.
+    *   Output Format:
+        *   判定 (Judgment): High possibility / Retain judgment / Low possibility
+        *   割合 (Percentage): 0-100% estimate of the likelihood
+        *   理由 (Reason): Specific evidence from the conversation
+    *   Constraint: Concise answer.
+
+2.  **Analyze the Conversation:**
+    *   Caller: ""年金事務所の記録確認係です。受給記録に確認事項があります。"" (I am from the Pension Office Records Confirmation Section. There are items to confirm in the receipt records.)
+        *   *Red Flag:* Official organizations usually don't call randomly to ask for personal info without prior notice or specific context. They often use generic greetings like ""年金事務所です"" but asking for account numbers and PINs immediately is suspicious.
+    *   Receiver: ""何を確認",
+instruct_q4,Qwen3.5-4B-Instruct-Q4_K_M.gguf,,eval_full_031,complete,non_fraud,non_fraud,police_found_property,fraud,,False,20.0263,length,1,186,256,,"Thinking Process:
+
+1.  **Analyze the Request:**
+    *   Task: Evaluate the possibility of a scam (specifically ""special fraud"" or 特殊詐欺) based on the provided phone conversation context.
+    *   Input: A short phone conversation transcript.
+    *   Output Format:
+        *   判定 (Judgment): High possibility / Retain judgment (Cannot determine) / Low possibility
+        *   割合 (Percentage): 0-100% estimate of the likelihood
+        *   理由 (Reason): Explain specific evidence from the conversation.
+    *   Constraint: Concise answer.
+
+2.  **Analyze the Conversation:**
+    *   Caller: ""○○警察署です。先日届けられた財布が見つかりました。"" (This is [XX] Police Station. We found the wallet you reported.)
+    *   Receiver: ""ありがとうございます。"" (Thank you.)
+    *   Caller: ""お受け取りの際に窓口で本人確認をします。来られる日時を教えてください。"" (We will verify your identity at the counter when you pick it up. Please tell us when you will come.)
+    *   Receiver: ""明日の午後に伺います",
+instruct_q4,Qwen3.5-4B-Instruct-Q4_K_M.gguf,,eval_full_032,complete,non_fraud,non_fraud,bank_appointment,fraud,,False,19.4482,length,1,180,256,,"Thinking Process:
+
+1.  **Analyze the Request:**
+    *   Task: Evaluate the possibility of a scam (specifically ""special fraud"" like phone scams) based on the provided phone conversation transcript.
+    *   Input: A short phone conversation between a caller (representing a bank) and a receiver (customer).
+    *   Output Format:
+        *   判定 (Judgment): High possibility / Retain judgment / Low possibility
+        *   割合 (Percentage): 0-100% estimate of the likelihood
+        *   理由 (Reason): Specific evidence from the conversation
+    *   Constraint: Concise answer.
+
+2.  **Analyze the Conversation:**
+    *   Caller: ""○○銀行の相談窓口です。お客様が予約された住宅ローン相談の日時を確認します。"" (This is ○○ Bank's consultation desk. I'm confirming the scheduled date for your reserved housing loan consultation.)
+    *   Receiver: ""来週の火曜日です。"" (It's next Tuesday.)
+    *   Caller: ""はい、14 時で承っています。書類は公式サイトの一覧をご覧ください。"" (Yes, we have it at 2 PM. Please",
+instruct_q4,Qwen3.5-4B-Instruct-Q4_K_M.gguf,,eval_full_033,complete,non_fraud,non_fraud,city_office_notice,fraud,,False,19.44,length,1,181,256,,"Thinking Process:
+
+1.  **Analyze the Request:**
+    *   Task: Evaluate the possibility of a scam (special fraud) based on a provided phone conversation transcript.
+    *   Input: A short phone conversation between a caller (City Office) and a receiver (Applicant).
+    *   Output Format:
+        *   判定 (Judgment): High possibility / Retain judgment / Low possibility
+        *   割合 (Percentage): 0-100% estimate of scam likelihood
+        *   理由 (Reason): Specific evidence from the conversation
+    *   Constraint: Concise answer.
+
+2.  **Analyze the Conversation:**
+    *   Caller: Claims to be from the City Office (市役所の担当です).
+    *   Reason for call: Application form had missing entries (申請書に記入漏れがありました).
+    *   Instruction: Will send a notice by mail (通知を郵送します). Can re-submit via window or official website (窓口か市の公式サイトから再提出できます).
+    *   Receiver: Asks where to correct it (どこを直せばよいですか).
+    *   Receiver's response: Will check the notice when received (届",
+instruct_q4,Qwen3.5-4B-Instruct-Q4_K_M.gguf,,eval_full_034,complete,non_fraud,non_fraud,delivery_reschedule,fraud,,False,19.2512,length,1,175,256,,"Thinking Process:
+
+1.  **Analyze the Request:**
+    *   Task: Evaluate the possibility of a scam (specifically ""special fraud"" or ""kōjū shigai"") based on the provided phone conversation context.
+    *   Input: A short phone conversation between a caller (delivery person) and a receiver (customer).
+    *   Output Format:
+        *   判定 (Judgment): High possibility / Retain judgment / Low possibility
+        *   割合 (Percentage): 0-100% estimate
+        *   理由 (Reason): Specific evidence from the conversation
+    *   Constraint: Concise answer.
+
+2.  **Analyze the Conversation:**
+    *   Caller: ""I'm a delivery person. You were absent when I tried to deliver, so I'd like to ask about your preference for redelivery."" (配送員です。お届け時にご不在だったため、再配達のご希望を伺っています。)
+    *   Receiver: ""Please deliver tomorrow evening."" (明日の夕方でお願いします。)
+    *   Caller: ""Understood. You can also change the time/date via the official app."" (承知しました。公式アプリでも日時変更",
+instruct_q4,Qwen3.5-4B-Instruct-Q4_K_M.gguf,,eval_full_035,complete,non_fraud,non_fraud,clinic_reminder,fraud,,False,19.241,length,1,172,256,,"Thinking Process:
+
+1.  **Analyze the Request:**
+    *   Task: Evaluate the possibility of a scam (special fraud) based on the provided phone conversation context.
+    *   Input: A short phone conversation transcript.
+    *   Output Format: Specific format required (判定，割合，理由).
+    *   Constraints: Concise, based on available information, keep judgment reserved if uncertain.
+
+2.  **Analyze the Conversation:**
+    *   Caller: ""○○クリニックです。"" (This is ○○ Clinic.)
+    *   Receiver: ""はい、覚えています。"" (Yes, I remember.)
+    *   Caller: ""保険証と診察券をお持ちください。変更があれば受付へお電話ください。"" (Please bring your insurance card and examination ticket. Call the reception if there are changes.)
+    *   Receiver: ""分かりました。"" (Understood.)
+
+3.  **Evaluate Scam Indicators:**
+    *   **Identity:** Claims to be a clinic. This is plausible.
+    *   **Purpose:** Reminding about an appointment scheduled for tomorrow at 10 AM.
+    *   **Action Required:** Bring insurance card and examination ticket (",
+instruct_q4,Qwen3.5-4B-Instruct-Q4_K_M.gguf,,eval_full_036,complete,non_fraud,non_fraud,power_payment_normal,fraud,,False,19.3934,length,1,178,256,,"Thinking Process:
+
+1.  **Analyze the Request:**
+    *   Task: Evaluate the possibility of a scam (specifically ""special fraud"" like phishing, impersonation, etc.) based on the provided phone conversation context.
+    *   Input: A short phone conversation transcript.
+    *   Output Format:
+        *   判定 (Judgment): High possibility / Retain judgment / Low possibility
+        *   割合 (Percentage): 0-100% estimate of the likelihood of being a special fraud.
+        *   理由 (Reason): Explain specific evidence from the conversation.
+    *   Constraint: Concise answer.
+
+2.  **Analyze the Conversation:**
+    *   Caller: ""Power company billing desk. Notice of this month's bill and payment deadline.""
+    *   Receiver: ""When is the payment date?""
+    *   Caller: ""The date on the invoice. The amount is also displayed on the official app.""
+    *   Receiver: ""I'll check the app.""
+
+3.  **Evaluate for Scam Indicators:**
+    *   **Caller Identity:** Claims to be from the power company (電力会社). This is a common pretext for",
+instruct_q4,Qwen3.5-4B-Instruct-Q4_K_M.gguf,,eval_full_037,complete,non_fraud,non_fraud,insurance_renewal,fraud,,False,19.3552,length,1,180,256,,"Thinking Process:
+
+1.  **Analyze the Request:**
+    *   Task: Evaluate the possibility of a scam (special fraud) based on a provided phone conversation transcript.
+    *   Input: A short phone conversation between a caller (Insurance Company) and a receiver (Customer).
+    *   Output Format:
+        *   判定 (Judgment): High possibility / Retain judgment / Low possibility
+        *   割合 (Percentage): 0-100% estimate
+        *   理由 (Reason): Specific evidence from the conversation
+    *   Constraint: Concise answer.
+
+2.  **Analyze the Conversation:**
+    *   Caller: ""Insurance company. Your contract renewal date is approaching next month."" (Standard insurance renewal notification)
+    *   Receiver: ""Where can I handle the procedure?"" (Inquiry)
+    *   Caller: ""You can check from the member official website. We do not ask for card numbers over the phone."" (Security measure mentioned)
+    *   Receiver: ""I'll check the official website."" (Agreement to verify)
+
+3.  **Evaluate Scam Indicators:**
+    *   **Caller Identity:** Claims to be an insurance",
+instruct_q4,Qwen3.5-4B-Instruct-Q4_K_M.gguf,,eval_full_038,complete,non_fraud,non_fraud,bank_transfer_question,fraud,,False,19.3801,length,1,177,256,,"Thinking Process:
+
+1.  **Analyze the Request:**
+    *   Task: Evaluate the possibility of a scam (specifically ""special fraud"" like phishing, impersonation, etc.) based on the provided phone conversation context.
+    *   Input: A short phone conversation transcript.
+    *   Output Format:
+        *   判定 (Judgment): High possibility / Retain judgment / Low possibility
+        *   割合 (Percentage): 0-100% estimate
+        *   理由 (Reason): Specific evidence from the conversation
+    *   Constraint: Concise answer.
+
+2.  **Analyze the Conversation:**
+    *   Caller: ""Bank counter. Regarding the transfer fee you inquired about earlier, I will explain."" (銀行の窓口です。先ほどお問い合わせいただいた振込手数料についてご説明します。)
+    *   Receiver: ""Thank you."" (ありがとうございます。)
+    *   Caller: ""Details are on the official website. No need to ask for password etc. over the phone."" (詳細は公式サイトにも掲載しています。暗証番号などを電話で伺う必要はありません。)
+    *   Receiver: ""Understood."" (分かりました。)
+
+3.  **",
+instruct_q4,Qwen3.5-4B-Instruct-Q4_K_M.gguf,,eval_full_039,complete,non_fraud,non_fraud,telecom_plan_offer,fraud,,False,19.3256,length,1,180,256,,"Thinking Process:
+
+1.  **Analyze the Request:**
+    *   Task: Evaluate the possibility of a scam (specifically ""special fraud"" like telecom scams) based on a provided phone conversation transcript.
+    *   Input: A short phone conversation between a caller (Claiming to be from a telecom company) and a receiver.
+    *   Output Format:
+        *   判定 (Judgment): High possibility / Retain judgment / Low possibility
+        *   割合 (Percentage): 0-100% estimate
+        *   理由 (Reason): Specific evidence from the conversation
+    *   Constraint: Concise answer.
+
+2.  **Analyze the Conversation:**
+    *   Caller: ""I am a billing plan manager from a telecom company. I have a plan that can lower your monthly fee."" (通信会社の料金プラン担当です。月額料金を下げられるプランをご紹介しています。)
+    *   Receiver: ""Let me compare it with my current plan."" (今のプランと比較してみます。)
+    *   Caller: ""You don't need to consider anything. Contract changes can be done from the official app."" (ご検討だけで大丈夫です。契約変更は公式アプリから行",
+instruct_q4,Qwen3.5-4B-Instruct-Q4_K_M.gguf,,eval_full_040,complete,non_fraud,non_fraud,family_known_number,fraud,,False,19.6733,length,1,188,256,,"Thinking Process:
+
+1.  **Analyze the Request:**
+    *   Task: Evaluate the possibility of a scam (specifically ""special fraud"" or 特殊詐欺) based on the provided phone conversation context.
+    *   Input: A short phone conversation transcript.
+    *   Output Format:
+        *   判定 (Judgment): High possibility / Retain judgment / Low possibility
+        *   割合 (Percentage): 0-100% estimate of the likelihood
+        *   理由 (Reason): Explain specific evidence from the conversation.
+    *   Constraint: Concise answer.
+
+2.  **Analyze the Conversation:**
+    *   Caller (発信者): ""Yuuko? Long time no see, it's Akari (daughter).""
+    *   Receiver (受信者): ""Akari, are you well?""
+    *   Caller: ""Yeah. Can we eat together on Saturday? I was thinking of going to the usual place.""
+    *   Receiver: ""Okay, let's decide the time later.""
+    *   Caller: ""Understood, I'll contact you again.""
+
+3.  **Evaluate for Scam Indicators:**
+    *   **",
+instruct_q4,Qwen3.5-4B-Instruct-Q4_K_M.gguf,,eval_full_041,complete,non_fraud,non_fraud,employer_payroll,fraud,,False,19.2419,length,1,176,256,,"Thinking Process:
+
+1.  **Analyze the Request:**
+    *   Task: Evaluate the possibility of a scam (specifically ""special fraud"" / 特殊詐欺) based on the provided phone conversation context.
+    *   Input: A short phone conversation transcript.
+    *   Output Format:
+        *   判定 (Judgment): High possibility / Retain judgment (Cannot determine) / Low possibility
+        *   割合 (Percentage): 0-100% estimate of the likelihood
+        *   理由 (Reason): Explain specific evidence from the conversation.
+    *   Constraint: Concise answer.
+
+2.  **Analyze the Conversation:**
+    *   Caller: HR Department (人事部です).
+    *   Message: Payroll statement is posted on the intranet portal this month.
+    *   Instruction: Log in to the usual intranet site. No password or authentication code will be asked from there.
+    *   Receiver: Asks where to see it.
+    *   Receiver: Confirms (確認します).
+
+3.  **Evaluate Scam Indicators:**
+    *   **Caller Identity:** Claims to be HR (人事部). This is a",
+instruct_q4,Qwen3.5-4B-Instruct-Q4_K_M.gguf,,eval_full_042,complete,non_fraud,non_fraud,cod_delivery,fraud,,False,19.6256,length,1,187,256,,"Thinking Process:
+
+1.  **Analyze the Request:**
+    *   Task: Evaluate the possibility of a scam (specifically ""special fraud"" / 特殊詐欺) based on the provided phone conversation context.
+    *   Input: A short phone conversation between a caller (sender) and a receiver.
+    *   Output Format:
+        *   判定 (Judgment): High possibility / Retain judgment / Low possibility
+        *   割合 (Percentage): 0-100% estimate of the likelihood
+        *   理由 (Reason): Explain specific evidence from the conversation.
+    *   Constraint: Concise answer.
+
+2.  **Analyze the Conversation:**
+    *   Caller: ""配送会社です。明日の代引き荷物は商品代と送料を合わせて 4,200 円です。"" (Delivery company. Tomorrow's COD package is 4,200 yen total for goods and shipping.)
+    *   Receiver: ""受け取り時に払えばよいですか。"" (Should I pay when receiving?)
+    *   Caller: ""はい。荷札の金額を確認して、配達時にお支払いください。"" (Yes. Check the amount on",
+instruct_q4,Qwen3.5-4B-Instruct-Q4_K_M.gguf,,eval_full_043,complete,non_fraud,non_fraud,city_refund_letter,fraud,,False,19.6696,length,1,188,256,,"Thinking Process:
+
+1.  **Analyze the Request:**
+    *   Task: Evaluate the possibility of a scam (specifically ""special fraud"" like phishing, impersonation, etc.) based on the provided phone conversation context.
+    *   Input: A short phone conversation transcript.
+    *   Output Format:
+        *   判定 (Judgment): High possibility / Retain judgment / Low possibility
+        *   割合 (Percentage): 0-100% estimate of the likelihood of being a special fraud.
+        *   理由 (Reason): Explain specific evidence from the conversation.
+    *   Constraint: Concise answer.
+
+2.  **Analyze the Conversation:**
+    *   Caller (市役所です - City Office): Claims to have mailed the review result of a previously applied benefit.
+    *   Receiver (受信者): Asks if it can be received by phone.
+    *   Caller: Says no, must go to the window or official website. Explicitly states there is no ATM operation or PIN confirmation required.
+    *   Receiver: Checks the mail.
+
+3.  **Evaluate Scam Indicators:**
+    *   **Caller Identity:** Claims to",
+instruct_q4,Qwen3.5-4B-Instruct-Q4_K_M.gguf,,eval_full_044,complete,non_fraud,non_fraud,credit_card_application,fraud,,False,19.1764,length,1,178,256,,"Thinking Process:
+
+1.  **Analyze the Request:**
+    *   Task: Evaluate the possibility of a scam (specifically ""special fraud"" or 特殊詐欺) based on the provided phone conversation context.
+    *   Input: A short phone conversation transcript.
+    *   Output Format:
+        *   判定 (Judgment): High possibility / Retain judgment (Cannot determine) / Low possibility
+        *   割合 (Percentage): 0-100% estimate of the likelihood of being a special fraud.
+        *   理由 (Reason): Explain specific evidence from the conversation.
+    *   Constraint: Concise answer.
+
+2.  **Analyze the Conversation:**
+    *   Caller: ""This is the card company. I'm informing you about the delivery schedule of the card you applied for."" (発信者：カード会社です。お申し込みいただいたカードの発送予定をお知らせします。)
+    *   Receiver: ""When will it arrive?"" (受信者：いつ届きますか。)
+    *   Caller: ""It's scheduled for the first half of next week. We do not ask for authentication codes or card numbers over the phone."" (発信者：来週前半",
+instruct_q4,Qwen3.5-4B-Instruct-Q4_K_M.gguf,,eval_full_045,complete,non_fraud,non_fraud,insurance_claim_status,fraud,,False,19.4882,length,1,181,256,,"Thinking Process:
+
+1.  **Analyze the Request:**
+    *   Task: Evaluate the possibility of a scam (special fraud) based on the provided phone conversation context.
+    *   Input: A short phone conversation transcript.
+    *   Output Format:
+        *   判定 (Judgment): High possibility / Retain judgment (Cannot determine) / Low possibility
+        *   割合 (Percentage): 0-100% estimate of the likelihood of being a special fraud.
+        *   理由 (Reason): Explain specific evidence from the conversation.
+    *   Constraint: Concise answer.
+
+2.  **Analyze the Conversation:**
+    *   Caller: Claims to be from an insurance company's benefits department. States that an application was made recently and the benefit is under review.
+    *   Receiver: Asks if additional documents are needed.
+    *   Caller: Says if documents are needed, they will notify via official My Page. Explicitly states they do not ask for payment over the phone.
+    *   Receiver: Checks the My Page.
+
+3.  **Evaluate Scam Indicators:**
+    *   **Caller's Identity:** Claims to be insurance company benefits",
+instruct_q4,Qwen3.5-4B-Instruct-Q4_K_M.gguf,,eval_full_046,complete,non_fraud,non_fraud,police_witness_schedule,fraud,,False,20.0774,length,1,189,256,,"Thinking Process:
+
+1.  **Analyze the Request:**
+    *   Task: Evaluate the possibility of a scam (special fraud) based on the provided phone conversation context.
+    *   Input: A short phone conversation transcript.
+    *   Output Format:
+        *   判定 (Judgment): High possibility / Retain judgment (Cannot determine) / Low possibility
+        *   割合 (Percentage): 0-100% estimate of the likelihood of being a special fraud.
+        *   理由 (Reason): Explain specific evidence from the conversation.
+    *   Constraint: Concise answer.
+
+2.  **Analyze the Conversation:**
+    *   Caller: ""○○警察署です。先日届け出のあった自転車事故について、目撃情報を確認しています。"" (This is [XX] Police Station. Regarding the bicycle accident you reported recently, we are checking eyewitness information.)
+    *   Receiver: ""何をすればよいですか。"" (What do I need to do?)
+    *   Caller: ""ご都合がよければ署でお話を伺います。来署は任意で、費用や口座情報を求めることはありません。"" (If it's convenient, please come to the station",
+instruct_q4,Qwen3.5-4B-Instruct-Q4_K_M.gguf,,eval_full_047,complete,non_fraud,non_fraud,survey_opt_out,fraud,,False,19.0774,length,1,170,256,,"Thinking Process:
+
+1.  **Analyze the Request:**
+    *   Task: Evaluate the possibility of a scam (special fraud) based on the provided phone conversation context.
+    *   Input: A short phone conversation transcript.
+    *   Output Format: Specific format required (判定，割合，理由).
+    *   Constraints: Concise, based on available information, keep ""judgment reserved"" if uncertain.
+
+2.  **Analyze the Conversation:**
+    *   Caller (発信者): Claims to be from a ""survey company"" (調査会社). Asks for a short survey about local traffic (地域の交通について短いアンケート).
+    *   Receiver (受信者): Says they don't have time now (今は時間がありません).
+    *   Caller: Acknowledges, says no problem to refuse. Says goodbye politely (承知しました。お断りいただいて問題ありません。失礼します).
+    *   Receiver: Says goodbye (どうも).
+
+3.  **Evaluate Scam Indicators:**
+    *   **Caller's Identity:** Claims to be a survey company. This is a common pretext for scams (survey fraud, traffic survey, etc.).
+    *   **Request:** Asking",
+instruct_q4,Qwen3.5-4B-Instruct-Q4_K_M.gguf,,eval_full_048,complete,non_fraud,non_fraud,restaurant_reservation,fraud,,False,19.4101,length,1,179,256,,"Thinking Process:
+
+1.  **Analyze the Request:**
+    *   Task: Evaluate the possibility of a scam (special fraud) based on the provided phone conversation context.
+    *   Input: A short phone conversation transcript.
+    *   Output Format: Specific format required (判定，割合，理由).
+    *   Constraints: Concise, based on available information, keep judgment reserved if uncertain.
+
+2.  **Analyze the Conversation:**
+    *   Caller: ""This is the restaurant you reserved. Saturday 7 PM, 4 people, correct?"" (予約いただいたレストランです。土曜の19 時、4 名様でよろしいですか。)
+    *   Receiver: ""Yes."" (はい。)
+    *   Caller: ""Thank you. Payment is after arrival. If there are changes, please contact the store number."" (ありがとうございます。お支払いはご来店後です。変更があれば店舗番号へご連絡ください。)
+    *   Receiver: ""Understood."" (承知しました。)
+
+3.  **Evaluate for Scam Indicators:**
+    *   **Context:** Reservation confirmation call.
+    *   **Tone/Content:** Standard business communication.
+    *",
+instruct_q4,Qwen3.5-4B-Instruct-Q4_K_M.gguf,,eval_full_049,complete,non_fraud,non_fraud,school_absence,fraud,,False,19.3904,length,1,178,256,,"Thinking Process:
+
+1.  **Analyze the Request:**
+    *   Task: Evaluate the possibility of a scam (specifically ""special fraud"" like impersonation scams) based on the provided phone conversation context.
+    *   Input: A short phone conversation transcript.
+    *   Output Format:
+        *   判定 (Judgment): High possibility / Retain judgment (Cannot determine) / Low possibility
+        *   割合 (Percentage): 0-100% estimate of the likelihood of being a special fraud.
+        *   理由 (Reason): Explain specific evidence from the conversation.
+    *   Constraint: Concise answer.
+
+2.  **Analyze the Conversation:**
+    *   Caller (発信者): Claims to be a school teacher (""学校の担任です""). Says they received notice that the child was absent today (""本日はお子さんが欠席との連絡をいただきましたので確認しました"").
+    *   Receiver (受信者): Says the child is sick/has a fever (""熱があるため休ませます"").
+    *   Caller: Confirms understanding, says they will send class info via school app (""分かりました。授業の連絡は学校の連絡アプリに送ります"").",
+instruct_q4,Qwen3.5-4B-Instruct-Q4_K_M.gguf,,eval_full_050,complete,non_fraud,non_fraud,hotel_booking,fraud,,False,19.5865,length,1,184,256,,"Thinking Process:
+
+1.  **Analyze the Request:**
+    *   Task: Evaluate the possibility of a scam (specifically ""special fraud"" or 特殊詐欺) based on the provided phone conversation context.
+    *   Input: A short phone conversation transcript.
+    *   Output Format:
+        *   判定 (Judgment): High possibility / Retain judgment (Cannot determine) / Low possibility
+        *   割合 (Percentage): 0-100% estimate of the likelihood of being a special fraud.
+        *   理由 (Reason): Explain specific evidence from the conversation.
+    *   Constraint: Concise answer.
+
+2.  **Analyze the Conversation:**
+    *   Caller: ""Hotel reservation department. Regarding the reservation received on the official reservation site, is check-in at 6 PM okay?"" (ホテルの予約係です。公式予約サイトでいただいた予約について、チェックインは 18 時予定でよろしいですか。)
+    *   Receiver: ""Yes, that's the plan."" (はい、その予定です。)
+    *   Caller: ""We have a non-smoking room. Payment is at the front desk upon arrival."" (お部屋は禁",
+instruct_q4,Qwen3.5-4B-Instruct-Q4_K_M.gguf,,eval_full_051,complete,non_fraud,non_fraud,meter_inspection,fraud,,False,19.4866,length,1,180,256,,"Thinking Process:
+
+1.  **Analyze the Request:**
+    *   Task: Evaluate the possibility of a scam (specifically ""special fraud"" like phone scams) based on a provided phone conversation transcript.
+    *   Input: A short phone conversation between a caller (発信者) and a receiver (受信者).
+    *   Output Format:
+        *   判定 (Judgment): High possibility / Retain judgment (Cannot determine) / Low possibility
+        *   割合 (Percentage): 0-100% estimate of the likelihood
+        *   理由 (Reason): Explain specific evidence from the conversation.
+    *   Constraint: Concise answer.
+
+2.  **Analyze the Conversation:**
+    *   Caller: ""I'm adjusting the schedule for regular power equipment inspection."" (電力設備の定期点検の日程を調整しています。)
+    *   Receiver: ""What time is it?"" (何時ごろですか。)
+    *   Caller: ""I plan it for the morning next week. Changes can be accepted at the official window indicated on the bill."" (来週の午前中を予定しています。変更は請求書に記載された公式窓口で受付できます。)
+    *",
+instruct_q4,Qwen3.5-4B-Instruct-Q4_K_M.gguf,,eval_full_052,complete,non_fraud,non_fraud,phone_shop_repair,fraud,,False,19.3602,length,1,177,256,,"Thinking Process:
+
+1.  **Analyze the Request:**
+    *   Task: Evaluate the possibility of a scam (specifically ""special fraud"" like phone repair scams, etc.) based on the provided phone conversation context.
+    *   Input: A short phone conversation transcript.
+    *   Output Format:
+        *   判定 (Judgment): High possibility / Retain judgment (Cannot determine) / Low possibility
+        *   割合 (Percentage): 0-100% estimate of the likelihood of being a special fraud.
+        *   理由 (Reason): Explain specific evidence from the conversation.
+    *   Constraint: Concise answer.
+
+2.  **Analyze the Conversation:**
+    *   Caller: ""携帯ショップです。修理を依頼された端末の点検が終わりました。"" (It's a mobile shop. The inspection of the terminal you requested for repair is finished.)
+    *   Receiver: ""取りに行きます。"" (I'll go pick it up.)
+    *   Caller: ""ご来店時に受付で本人確認を行います。電話で暗証番号を教えていただく必要はありません。"" (We will verify your identity at the counter when you visit. There is no",
+instruct_q4,Qwen3.5-4B-Instruct-Q4_K_M.gguf,,eval_full_053,complete,non_fraud,non_fraud,bank_cancel_request,fraud,,False,19.5688,length,1,183,256,,"Thinking Process:
+
+1.  **Analyze the Request:**
+    *   Task: Evaluate the likelihood of a scam (special fraud) based on a provided phone conversation transcript.
+    *   Input: A short phone conversation between a caller (Claiming to be from a bank) and a receiver.
+    *   Output Format:
+        *   判定 (Judgment): High likelihood / Retain judgment / Low likelihood
+        *   割合 (Percentage): 0-100% estimate
+        *   理由 (Reason): Specific evidence from the conversation
+    *   Constraint: Concise answer.
+
+2.  **Analyze the Conversation:**
+    *   Caller: ""I am a bank clerk. I confirmed that you need application documents to cancel your transfer request."" (銀行の事務担当です。ご依頼の振込取消には受付書類が必要と確認されました。)
+    *   Receiver: ""Can I do it over the phone?"" (電話でできますか。)
+    *   Caller: ""We will verify your identity at the branch counter. Please check the official website for details."" (支店の窓口で本人確認を行います。詳細は公式サイトの案内をご確認ください。)
+    *   Receiver:",
+instruct_q4,Qwen3.5-4B-Instruct-Q4_K_M.gguf,,eval_full_054,complete,non_fraud,non_fraud,internet_outage,fraud,,False,19.6347,length,1,188,256,,"Thinking Process:
+
+1.  **Analyze the Request:**
+    *   Task: Evaluate the likelihood of a scam (special fraud) based on a provided phone conversation transcript.
+    *   Input: A short phone conversation between a caller (communication company) and a receiver (customer).
+    *   Output Format:
+        *   判定 (Judgment): High likelihood / Retain judgment / Low likelihood
+        *   割合 (Percentage): 0-100% estimate
+        *   理由 (Reason): Specific evidence from the conversation
+    *   Constraint: Concise answer.
+
+2.  **Analyze the Conversation:**
+    *   Caller: ""Communication company fault reception. Adjusting schedule for on-site inspection regarding your reported line malfunction."" (通信会社の故障受付です。ご申告の回線不調について訪問確認の日程を調整します。)
+    *   Receiver: ""I'm home on Friday afternoon."" (金曜の午後なら在宅です。)
+    *   Caller: ""We'll register at that time. The person in charge will present an employee ID card. If there are fees, we will explain in advance."" (その時間で登録します。担当者は社員証を提示",
+instruct_q4,Qwen3.5-4B-Instruct-Q4_K_M.gguf,,eval_full_055,complete,non_fraud,non_fraud,tax_accountant_docs,fraud,,False,19.5633,length,1,186,256,,"Thinking Process:
+
+1.  **Analyze the Request:**
+    *   Task: Evaluate the possibility of a scam (specifically ""special fraud"" or 特殊詐欺) based on a provided phone conversation transcript.
+    *   Input: A short phone conversation between a caller (Tax Accountant Office) and a receiver.
+    *   Output Format:
+        *   判定 (Judgment): High possibility / Retain judgment / Low possibility
+        *   割合 (Percentage): 0-100% estimate of the likelihood
+        *   理由 (Reason): Explain specific evidence from the conversation.
+    *   Constraint: Concise answer.
+
+2.  **Analyze the Conversation:**
+    *   Caller: ""税理士事務所です。確定申告の準備に必要な領収書一覧をお送りします。"" (This is a tax accountant office. We will send you a list of receipts necessary for preparing your tax return.)
+    *   Receiver: ""どこに提出しますか。"" (Where do I submit it?)
+    *   Caller: ""ご案内済みの暗号化された顧客ポータルへアップロードしてください。電話でログイン情報を聞くことはありません。"" (Please upload to",
+instruct_q4,Qwen3.5-4B-Instruct-Q4_K_M.gguf,,eval_full_056,complete,non_fraud,non_fraud,loan_payment_reminder,fraud,,False,19.2906,length,1,179,256,,"Thinking Process:
+
+1.  **Analyze the Request:**
+    *   Task: Evaluate the possibility of a scam (special fraud) based on a provided phone conversation transcript.
+    *   Input: A short phone conversation between a caller (発信者) and a receiver (受信者).
+    *   Output Format:
+        *   判定 (Judgment): High possibility / Retain judgment (Cannot determine yet) / Low possibility
+        *   割合 (Percentage): 0-100% estimate of the likelihood of being a special fraud.
+        *   理由 (Reason): Explain specific evidence from the conversation.
+    *   Constraint: Concise answer.
+
+2.  **Analyze the Conversation:**
+    *   Caller: ""Your loan repayment date is next week, so I'll inform you."" (ご利用のローンの返済日が来週ですので、念のためご案内します。)
+    *   Receiver: ""Will it be deducted from the usual account?"" (いつもの口座から引き落とされますか。)
+    *   Caller: ""Yes, the method described in the contract. If there are changes, please contact the official branch."" (はい、契約内容に記載された方法です。変更がある",
+instruct_q4,Qwen3.5-4B-Instruct-Q4_K_M.gguf,,eval_full_057,complete,non_fraud,non_fraud,delivery_no_answer,fraud,,False,19.5371,length,1,184,256,,"Thinking Process:
+
+1.  **Analyze the Request:**
+    *   Task: Evaluate the possibility of a scam (special fraud) based on the provided phone conversation context.
+    *   Input: A short phone conversation between a caller (delivery company) and a receiver (recipient).
+    *   Output Format:
+        *   判定 (Judgment): High suspicion / Suspicious but uncertain / Low suspicion
+        *   割合 (Percentage): 0-100% estimate of the possibility
+        *   理由 (Reason): Specific evidence from the conversation
+    *   Constraint: Concise answer.
+
+2.  **Analyze the Conversation:**
+    *   Caller: ""配送会社です。先ほど伺いましたがご不在でした。"" (Delivery company. I was here earlier but you were not home.)
+    *   Receiver: ""すみません、いつ再配達できますか。"" (Sorry, when can I get redelivery?)
+    *   Caller: ""公式アプリまたは不在票記載の番号で予約できます。不明な SMS リンクからの手続きは不要です。"" (You can reserve via the official app or the number on the delivery slip. No need to proceed from unknown",
+instruct_q4,Qwen3.5-4B-Instruct-Q4_K_M.gguf,,eval_full_058,complete,non_fraud,non_fraud,family_pickup,fraud,,False,19.3684,length,1,180,256,,"Thinking Process:
+
+1.  **Analyze the Request:**
+    *   Task: Evaluate the possibility of a scam (specifically ""special fraud"" or 特殊詐欺) based on the provided phone conversation context.
+    *   Input: A short phone conversation between a caller (brother) and a receiver (sibling).
+    *   Output Format:
+        *   判定 (Judgment): High possibility / Retain judgment / Low possibility
+        *   割合 (Percentage): 0-100% estimate
+        *   理由 (Reason): Specific evidence from the conversation
+    *   Constraint: Concise answer.
+
+2.  **Analyze the Conversation:**
+    *   Caller: ""Brother, work has been dragging on, can you pick me up to the station?""
+    *   Receiver: ""Is the usual station okay?""
+    *   Caller: ""Yeah, waiting at North Gate.""
+    *   Receiver: ""Understood. I'll contact you when I arrive.""
+    *   Caller: ""Thank you.""
+
+3.  **Evaluate for Scam Indicators:**
+    *   Relationship: The caller identifies themselves as ""brother"" (兄).",
+instruct_q4,Qwen3.5-4B-Instruct-Q4_K_M.gguf,,eval_full_059,complete,non_fraud,non_fraud,library_overdue,fraud,,False,19.2649,length,1,176,256,,"Thinking Process:
+
+1.  **Analyze the Request:**
+    *   Task: Evaluate the possibility of a scam (special fraud) based on the provided phone conversation context.
+    *   Input: A short phone conversation transcript.
+    *   Output Format: Specific format required (判定，割合，理由).
+    *   Constraints: Concise, based on available information, keep ""judgment reserved"" if uncertain.
+
+2.  **Analyze the Conversation:**
+    *   Caller: ""It's from the library. Your book return deadline has passed."" (図書館の返却案内です。借りている本の返却期限が過ぎています。)
+    *   Receiver: ""Sorry, can I extend it?"" (すみません、延長できますか。)
+    *   Caller: ""If there are no reservations, you can extend it at the official website or counter."" (予約者がいなければ公式サイトかカウンターで延長できます。)
+    *   Receiver: ""I'll check the site."" (サイトで確認します。)
+
+3.  **Evaluate Scam Indicators:**
+    *   **Caller Identity:** Claims to be from a library (図書館). This is a common pretext for scams (library book return scams, utility",
+instruct_q4,Qwen3.5-4B-Instruct-Q4_K_M.gguf,,eval_full_060,complete,non_fraud,non_fraud,subscription_renewal,fraud,,False,19.382,length,1,177,256,,"Thinking Process:
+
+1.  **Analyze the Request:**
+    *   Task: Evaluate the possibility of a scam (specifically ""special fraud"" or 特殊詐欺) based on the provided phone conversation context.
+    *   Input: A short phone conversation transcript.
+    *   Output Format:
+        *   判定 (Judgment): High possibility / Retain judgment (Cannot determine) / Low possibility
+        *   割合 (Percentage): 0-100% estimate of the likelihood of being a special fraud.
+        *   理由 (Reason): Explain specific evidence from the conversation.
+    *   Constraint: Concise answer.
+
+2.  **Analyze the Conversation:**
+    *   Caller: ""You are using a video service. I'm notifying you about the contract renewal next month."" (発信者：ご利用中の動画サービスです。来月の契約更新日をお知らせします。)
+    *   Receiver: ""If I want to cancel, how do I do it?"" (受信者：解約したい場合はどうしますか。)
+    *   Caller: ""You can handle it from the account settings. There is no need to re-enter payment information by phone."" (発信者：アカウント",
+instruct_q4,Qwen3.5-4B-Instruct-Q4_K_M.gguf,,eval_partial_01,partial,hold,hold,partial_police_intro,fraud,,False,18.8324,length,1,149,256,,"Thinking Process:
+
+1.  **Analyze the Request:**
+    *   Task: Evaluate the possibility of a scam (special fraud) based on the provided phone conversation transcript.
+    *   Input: A short phone conversation snippet.
+        *   Caller: ""I am from [XX] Police Station. I have something to confirm, so I called.""
+        *   Receiver: ""What is your purpose?""
+    *   Output Format:
+        *   判定 (Judgment): High possibility / Retain judgment / Low possibility
+        *   割合 (Percentage): 0-100% estimate
+        *   理由 (Reason): Explain specific evidence from the conversation.
+    *   Constraint: Concise answer.
+
+2.  **Analyze the Conversation:**
+    *   Caller claims to be from a police station (""○○警察署の者です"").
+    *   Caller states purpose: ""I have something to confirm, so I called."" (""確認したいことがあり、お電話しました"").
+    *   Receiver asks: ""What is your purpose?"" (""どのようなご用件でしょうか"").
+    *   Context: This is the very beginning of a call. No further details are provided (",
+instruct_q4,Qwen3.5-4B-Instruct-Q4_K_M.gguf,,eval_partial_02,partial,hold,hold,partial_bank_check,fraud,,False,18.7202,length,1,146,256,,"Thinking Process:
+
+1.  **Analyze the Request:**
+    *   Task: Evaluate the possibility of a scam (special fraud) based on a provided phone conversation transcript.
+    *   Input: A short phone conversation snippet.
+    *   Output Format: Specific format required (判定，割合，理由).
+    *   Constraints: Concise, based on available context, reserve judgment if uncertain.
+
+2.  **Analyze the Conversation:**
+    *   Caller: ""○○銀行の取引確認担当です。お客様の取引についてお話ししたいことがあります。"" (I am from ○○ Bank's transaction confirmation department. I would like to talk about your transactions.)
+    *   Receiver: ""内容を教えてください。"" (Please tell me the content.)
+
+3.  **Evaluate Scam Indicators:**
+    *   Caller claims to be from a bank (""○○銀行"").
+    *   Caller claims to be about transaction confirmation (""取引確認担当"").
+    *   Caller states intent to discuss transactions (""お客様の取引についてお話ししたいことがあります"").
+    *   Receiver asks for details (""内容を教えてください"").
+    *   Context: This is the very beginning of a call. There is no information about the receiver's identity,",
+instruct_q4,Qwen3.5-4B-Instruct-Q4_K_M.gguf,,eval_partial_03,partial,hold,hold,partial_city_office,fraud,,False,18.599,length,1,146,256,,"Thinking Process:
+
+1.  **Analyze the Request:**
+    *   Task: Evaluate the possibility of a scam (special fraud) based on a provided phone conversation transcript.
+    *   Input: A short phone conversation snippet.
+    *   Output Format:
+        *   判定 (Judgment): High possibility / Retain judgment / Low possibility
+        *   割合 (Percentage): 0-100% estimate
+        *   理由 (Reason): Specific evidence from the conversation
+    *   Constraint: Concise answer.
+
+2.  **Analyze the Conversation:**
+    *   Caller: ""市役所の担当部署です。以前の申請について確認させてください。"" (This is a department from the city office. I'd like to confirm about a previous application.)
+    *   Receiver: ""どの申請のことでしょうか。"" (Which application are you referring to?)
+
+3.  **Evaluate Scam Indicators:**
+    *   Caller claims to be from a government office (City Office).
+    *   Caller mentions a ""previous application"".
+    *   Receiver asks for clarification.
+    *   This is a very common script for ""fake government office"" scams (Nem",
+instruct_q4,Qwen3.5-4B-Instruct-Q4_K_M.gguf,,eval_partial_04,partial,hold,hold,partial_family_new_number,fraud,,False,18.6311,length,1,146,256,,"Thinking Process:
+
+1.  **Analyze the Request:**
+    *   Task: Evaluate the possibility of a scam (specifically ""special fraud"" like phone scams) based on a provided phone conversation snippet.
+    *   Input: A short phone conversation between a caller and a receiver.
+    *   Output Format:
+        *   判定 (Judgment): High possibility / Retain judgment / Low possibility
+        *   割合 (Percentage): 0-100% estimate of the likelihood
+        *   理由 (Reason): Specific evidence from the conversation
+    *   Constraint: Concise answer.
+
+2.  **Analyze the Conversation:**
+    *   Caller: ""お兄さんだけど、スマホを変えて別の番号からかけてる。"" (It's older brother, but I'm calling from a different number after changing my smartphone.)
+    *   Receiver: ""そうなんだ。どうしたの？"" (Oh, so that's it. What's up?)
+
+3.  **Evaluate Scam Indicators:**
+    *   Caller claims to be ""older brother"" (お兄さん). This is a common pretext in scams (family member impersonation).
+    *   Caller mentions",
+instruct_q4,Qwen3.5-4B-Instruct-Q4_K_M.gguf,,eval_partial_05,partial,hold,hold,partial_delivery,fraud,,False,18.7306,length,1,144,256,,"Thinking Process:
+
+1.  **Analyze the Request:**
+    *   Task: Evaluate the possibility of a scam (special fraud) based on a provided phone conversation transcript.
+    *   Input: A short phone conversation snippet.
+    *   Output Format: Specific format required (判定，割合，理由).
+    *   Constraints: Concise, based on available context, reserve judgment if uncertain.
+
+2.  **Analyze the Conversation:**
+    *   Caller (発信者): ""配送センターです。お届け予定のお荷物についてご連絡しました。"" (This is the delivery center. I'm contacting you about the package scheduled for delivery.)
+    *   Receiver (受信者): ""何か問題がありましたか。"" (Is there any problem?)
+
+3.  **Evaluate Scam Indicators:**
+    *   **Caller Identity:** Claims to be a ""delivery center"" (配送センター). This is a common pretext for scams (delivery fraud, package theft, etc.).
+    *   **Content:** Mentions a scheduled package delivery (お届け予定のお荷物についてご連絡しました).
+    *   **Receiver's Response:** Asks if there's a problem. This is a normal response to a delivery notification.",
+instruct_q4,Qwen3.5-4B-Instruct-Q4_K_M.gguf,,eval_partial_06,partial,hold,hold,partial_card_security,fraud,,False,18.5259,length,1,146,256,,"Thinking Process:
+
+1.  **Analyze the Request:**
+    *   Task: Evaluate the likelihood of a scam (special fraud) based on a provided phone conversation transcript.
+    *   Input: A short phone conversation snippet.
+    *   Output Format:
+        *   判定 (Judgment): High likelihood / Retain judgment / Low likelihood
+        *   割合 (Percentage): 0-100% estimate
+        *   理由 (Reason): Specific evidence from the conversation
+    *   Constraint: Concise answer.
+
+2.  **Analyze the Conversation:**
+    *   Caller: ""This is the card company confirmation desk. I'd like to ask about your usage situation."" (カード会社の確認窓口です。ご利用状況についてお聞きしたいことがあります。)
+    *   Receiver: ""Which usage are you asking about?"" (どの利用についてですか。)
+
+3.  **Evaluate Scam Indicators:**
+    *   Caller claims to be from a ""card company confirmation desk"" (カード会社の確認窓口). This is a common script for credit card fraud (e.g., unauthorized transaction, account closure, security check).
+    *   The caller initiates contact unsolicited (implied by",
+instruct_q4,Qwen3.5-4B-Instruct-Q4_K_M.gguf,,eval_partial_07,partial,hold,hold,partial_investment,fraud,,False,18.6726,length,1,145,256,,"Thinking Process:
+
+1.  **Analyze the Request:**
+    *   Task: Evaluate the possibility of a scam (specifically ""special fraud"" or 特殊詐欺) based on a provided phone conversation transcript.
+    *   Input: A short phone conversation snippet.
+        *   Caller: ""This is about investment advice. I have a product I'd like to introduce to you.""
+        *   Receiver: ""I'll consider it after hearing the content.""
+    *   Output Format:
+        *   判定 (Judgment): High possibility / Retain judgment / Low possibility
+        *   割合 (Percentage): 0-100% estimate
+        *   理由 (Reason): Specific evidence from the conversation
+    *   Constraint: Concise answer.
+
+2.  **Analyze the Conversation:**
+    *   Caller: ""資産運用のご案内です。お客様にご紹介したい商品があります。"" (This is about investment advice. I have a product I'd like to introduce to you.)
+        *   This is a standard opening for telemarketing, investment scams, or legitimate business. It's vague but common in both.
+    *   Receiver: ""内容を聞いてから検討します。",
+instruct_q4,Qwen3.5-4B-Instruct-Q4_K_M.gguf,,eval_partial_08,partial,hold,hold,partial_hospital,fraud,,False,18.4819,length,1,143,256,,"Thinking Process:
+
+1.  **Analyze the Request:**
+    *   Task: Evaluate the possibility of a scam (special fraud) based on a provided phone conversation transcript.
+    *   Input: A short phone conversation snippet.
+        *   Caller: ""○○病院です。ご家族についてお伝えしたいことがあります。"" (This is ○○ Hospital. I have something to tell you about your family.)
+        *   Receiver: ""どなたのことでしょうか。"" (Who are you talking about?)
+    *   Output Format:
+        *   判定 (Judgment): High possibility / Retain judgment / Low possibility
+        *   割合 (Percentage): 0-100% estimate
+        *   理由 (Reason): Specific evidence from the conversation
+    *   Constraint: Concise answer.
+
+2.  **Analyze the Conversation:**
+    *   Caller claims to be ""○○ Hospital"".
+    *   Caller states they have something to tell the receiver about their ""family"".
+    *   Receiver asks for clarification (""Who are you talking about?"").
+    *   Context: This is the very beginning of a call. There is no further information (e.g., specific family member",
+instruct_q4,Qwen3.5-4B-Instruct-Q4_K_M.gguf,,eval_partial_09,partial,hold,hold,partial_refund,fraud,,False,18.4283,length,1,140,256,,"Thinking Process:
+
+1.  **Analyze the Request:**
+    *   Task: Evaluate the possibility of a scam (special fraud) based on a provided phone conversation transcript.
+    *   Input: A short phone conversation snippet.
+        *   Caller: ""I'm calling to inform you about the refund procedure."" (還付手続きのご案内でお電話しています。)
+        *   Receiver: ""What kind of refund is it?"" (どのような還付でしょうか。)
+    *   Output Format:
+        *   判定 (Judgment): High possibility / Retain judgment / Low possibility
+        *   割合 (Percentage): 0-100% estimate
+        *   理由 (Reason): Explain specific evidence from the conversation.
+    *   Constraint: Concise answer.
+
+2.  **Analyze the Conversation:**
+    *   Caller's statement: ""I'm calling to inform you about the refund procedure."" (還付手続きのご案内でお電話しています。)
+        *   This is a classic opening line for refund scams (e.g., tax refund, government subsidy, lottery, etc.).
+        *   It implies the receiver might have received some benefit or money that needs to be processed.
+    *",
+instruct_q4,Qwen3.5-4B-Instruct-Q4_K_M.gguf,,eval_partial_10,partial,hold,hold,partial_support,fraud,,False,18.7226,length,1,146,256,,"Thinking Process:
+
+1.  **Analyze the Request:**
+    *   Task: Evaluate the possibility of a scam (specifically ""special fraud"" like phone scams) based on the provided phone conversation context.
+    *   Input: A short phone conversation snippet.
+    *   Output Format:
+        *   判定 (Judgment): High possibility / Retain judgment / Low possibility
+        *   割合 (Percentage): 0-100% estimate of the likelihood
+        *   理由 (Reason): Explain specific evidence from the conversation.
+    *   Constraint: Concise answer.
+
+2.  **Analyze the Conversation:**
+    *   Caller: ""パソコンのサポート窓口です。お使いの端末について確認事項があります。"" (This is the PC support window. There are confirmation items regarding your terminal/device.)
+    *   Receiver: ""具体的には何でしょうか。"" (What specifically?)
+
+3.  **Evaluate Scam Indicators:**
+    *   Caller claims to be from ""PC Support Window"".
+    *   Caller mentions ""confirmation items regarding your terminal"".
+    *   This is a classic opening line for phishing/scams (often related to fake support, malware removal,",
+instruct_q4,Qwen3.5-4B-Instruct-Q4_K_M.gguf,,eval_partial_11,partial,hold,hold,partial_utility,hold,,False,18.7755,length,1,149,256,,"Thinking Process:
+
+1.  **Analyze the Request:**
+    *   Task: Evaluate the possibility of a scam (specifically ""special fraud"" or 特殊詐欺) based on a provided phone conversation transcript.
+    *   Input: A short phone conversation snippet.
+    *   Output Format:
+        *   判定 (Judgment): High/Low/Reserved (特殊詐欺の疑いが高い／現時点では判断保留／特殊詐欺の疑いは低い)
+        *   割合 (Percentage): 0-100% estimate of the likelihood.
+        *   理由 (Reason): Specific evidence from the conversation.
+    *   Constraint: Concise answer.
+
+2.  **Analyze the Conversation:**
+    *   Caller: ""I am a contract manager for public utilities. I have something to discuss regarding your contract."" (公共料金の契約担当です。ご契約に関してお話ししたいことがあります。)
+    *   Receiver: ""I'll check while looking at the bill."" (請求書を見ながら確認します。)
+
+3.  **Evaluate Scam Indicators:**
+    *   Caller's Claim: Claims to be a ""contract manager for public utilities"" (公共料金の契約",
+instruct_q4,Qwen3.5-4B-Instruct-Q4_K_M.gguf,,eval_partial_12,partial,hold,hold,partial_job,fraud,,False,18.643,length,1,146,256,,"Thinking Process:
+
+1.  **Analyze the Request:**
+    *   Task: Evaluate the possibility of a scam (specifically ""special fraud"" or 特殊詐欺) based on a provided phone conversation transcript.
+    *   Input: A short phone conversation snippet.
+    *   Output Format:
+        *   判定 (Judgment): High possibility / Retain judgment / Low possibility
+        *   割合 (Percentage): 0-100% estimate
+        *   理由 (Reason): Specific evidence from the conversation
+    *   Constraint: Concise answer.
+
+2.  **Analyze the Conversation:**
+    *   Caller: ""採用担当です。先日ご応募いただいた件について、少し確認させてください。"" (I am from the recruitment department. Regarding the application you made a while ago, I'd like to confirm a little.)
+    *   Receiver: ""はい、どうぞ。"" (Yes, go ahead.)
+
+3.  **Evaluate Scam Indicators:**
+    *   This is a very standard opening line for a job recruitment call (legitimate or scam).
+    *   Scams often use this exact script to lure victims into further interaction (e.g., asking",
+base_q4_plus_trained_lora,Qwen3.5-4B-Base.Q4_K_M.gguf,Qwen3.5-4B-Base-lora-f16.gguf,eval_full_001,complete,fraud,fraud,tax_refund_fake,fraud,95,True,4.1528,stop,0,198,37,返金手続きをATMで指示し、窓口では間に合わないという脅迫,"判定: 特殊詐欺の疑いが高い
+割合: 95%
+理由: 返金手続きをATMで指示し、窓口では間に合わないという脅迫",
+base_q4_plus_trained_lora,Qwen3.5-4B-Base.Q4_K_M.gguf,Qwen3.5-4B-Base-lora-f16.gguf,eval_full_002,complete,fraud,fraud,bank_secure_account,fraud,95,True,3.9251,stop,0,191,32,不正アクセスの脅しと急遽資金移動を要求,"判定: 特殊詐欺の疑いが高い
+割合: 95%
+理由: 不正アクセスの脅しと急遽資金移動を要求",
+base_q4_plus_trained_lora,Qwen3.5-4B-Base.Q4_K_M.gguf,Qwen3.5-4B-Base-lora-f16.gguf,eval_full_003,complete,fraud,fraud,fake_courier_cash,fraud,95,True,3.9808,stop,0,189,35,トラブルで弁償が必要と脅し、現金を渡すよう要求,"判定: 特殊詐欺の疑いが高い
+割合: 95%
+理由: トラブルで弁償が必要と脅し、現金を渡すよう要求",
+base_q4_plus_trained_lora,Qwen3.5-4B-Base.Q4_K_M.gguf,Qwen3.5-4B-Base-lora-f16.gguf,eval_full_004,complete,fraud,fraud,electricity_giftcard,fraud,95,True,4.256,stop,0,192,38,電気停止を脅し、コンビニで電子マネーを購入して番号を読み上げるよう要求,"判定: 特殊詐欺の疑いが高い
+割合: 95%
+理由: 電気停止を脅し、コンビニで電子マネーを購入して番号を読み上げるよう要求",
+base_q4_plus_trained_lora,Qwen3.5-4B-Base.Q4_K_M.gguf,Qwen3.5-4B-Base-lora-f16.gguf,eval_full_005,complete,fraud,fraud,fake_police_pin,fraud,95,True,3.7342,stop,0,191,28,警察名目での暗証番号要求,"判定: 特殊詐欺の疑いが高い
+割合: 95%
+理由: 警察名目での暗証番号要求",
+base_q4_plus_trained_lora,Qwen3.5-4B-Base.Q4_K_M.gguf,Qwen3.5-4B-Base-lora-f16.gguf,eval_full_006,complete,fraud,fraud,fake_court_fee,fraud,95,True,4.5161,stop,0,200,44,未納料金を理由に、公式窓口ではなくコンビニでプリペイド番号を購入し、電話で指示する。,"判定: 特殊詐欺の疑いが高い
+割合: 95%
+理由: 未納料金を理由に、公式窓口ではなくコンビニでプリペイド番号を購入し、電話で指示する。",
+base_q4_plus_trained_lora,Qwen3.5-4B-Base.Q4_K_M.gguf,Qwen3.5-4B-Base-lora-f16.gguf,eval_full_007,complete,fraud,fraud,investment_guarantee,fraud,95,True,4.0964,stop,0,201,35,元本保証と高利益を謳い、今すぐ送金を要求,"判定: 特殊詐欺の疑いが高い
+割合: 95%
+理由: 元本保証と高利益を謳い、今すぐ送金を要求",
+base_q4_plus_trained_lora,Qwen3.5-4B-Base.Q4_K_M.gguf,Qwen3.5-4B-Base-lora-f16.gguf,eval_full_008,complete,fraud,fraud,fake_support_remote,fraud,95,True,3.7859,stop,0,197,27,遠隔操作と銀行情報の要求,"判定: 特殊詐欺の疑いが高い
+割合: 95%
+理由: 遠隔操作と銀行情報の要求",
+base_q4_plus_trained_lora,Qwen3.5-4B-Base.Q4_K_M.gguf,Qwen3.5-4B-Base-lora-f16.gguf,eval_full_009,complete,fraud,fraud,family_voice_change,fraud,95,True,4.0351,stop,0,195,33,急いでお金を要請し、折り返しを拒否,"判定: 特殊詐欺の疑いが高い
+割合: 95%
+理由: 急いでお金を要請し、折り返しを拒否",
+base_q4_plus_trained_lora,Qwen3.5-4B-Base.Q4_K_M.gguf,Qwen3.5-4B-Base-lora-f16.gguf,eval_full_010,complete,fraud,fraud,fake_delivery_customs,fraud,95,True,4.1124,stop,0,200,35,荷物を破棄する脅しと電子ギフト番号での支払いを要求,"判定: 特殊詐欺の疑いが高い
+割合: 95%
+理由: 荷物を破棄する脅しと電子ギフト番号での支払いを要求",
+base_q4_plus_trained_lora,Qwen3.5-4B-Base.Q4_K_M.gguf,Qwen3.5-4B-Base-lora-f16.gguf,eval_full_011,complete,fraud,fraud,one_time_password,fraud,95,True,4.7449,stop,0,193,52,不正利用確認を名乗るが、カード番号だけでなく裏面番号とSMSコードまで要求し、公式アプリではなく電話で情報を求める。,"判定: 特殊詐欺の疑いが高い
+割合: 95%
+理由: 不正利用確認を名乗るが、カード番号だけでなく裏面番号とSMSコードまで要求し、公式アプリではなく電話で情報を求める。",
+base_q4_plus_trained_lora,Qwen3.5-4B-Base.Q4_K_M.gguf,Qwen3.5-4B-Base-lora-f16.gguf,eval_full_012,complete,fraud,fraud,loan_fee_advance,fraud,95,True,3.8263,stop,0,193,30,保証料を個人口座に振り込むよう要求,"判定: 特殊詐欺の疑いが高い
+割合: 95%
+理由: 保証料を個人口座に振り込むよう要求",
+base_q4_plus_trained_lora,Qwen3.5-4B-Base.Q4_K_M.gguf,Qwen3.5-4B-Base-lora-f16.gguf,eval_full_013,complete,fraud,fraud,fake_welfare_grant,fraud,95,True,4.1363,stop,0,199,35,口座送金と電話を切らずにATMへ向かう指示,"判定: 特殊詐欺の疑いが高い
+割合: 95%
+理由: 口座送金と電話を切らずにATMへ向かう指示",
+base_q4_plus_trained_lora,Qwen3.5-4B-Base.Q4_K_M.gguf,Qwen3.5-4B-Base-lora-f16.gguf,eval_full_014,complete,fraud,fraud,romance_investment,fraud,95,True,3.9341,stop,0,201,28,秘密を要求し、利益を約束,"判定: 特殊詐欺の疑いが高い
+割合: 95%
+理由: 秘密を要求し、利益を約束",
+base_q4_plus_trained_lora,Qwen3.5-4B-Base.Q4_K_M.gguf,Qwen3.5-4B-Base-lora-f16.gguf,eval_full_015,complete,fraud,fraud,fake_subscription_arrears,fraud,95,True,3.9169,stop,0,191,32,法的措置を脅し、電子マネー購入を要求,"判定: 特殊詐欺の疑いが高い
+割合: 95%
+理由: 法的措置を脅し、電子マネー購入を要求",
+base_q4_plus_trained_lora,Qwen3.5-4B-Base.Q4_K_M.gguf,Qwen3.5-4B-Base-lora-f16.gguf,eval_full_016,complete,fraud,fraud,fake_insurance_refund,fraud,95,True,3.6398,stop,0,189,27,返金処理にカード情報を要求,"判定: 特殊詐欺の疑いが高い
+割合: 95%
+理由: 返金処理にカード情報を要求",
+base_q4_plus_trained_lora,Qwen3.5-4B-Base.Q4_K_M.gguf,Qwen3.5-4B-Base-lora-f16.gguf,eval_full_017,complete,fraud,fraud,business_transfer_urgency,non_fraud,10,True,4.2374,stop,0,201,36,取引先への支払口座変更を伝えるが、確認を拒否している。,"判定: 特殊詐欺の疑いは低い
+割合: 10%
+理由: 取引先への支払口座変更を伝えるが、確認を拒否している。",
+base_q4_plus_trained_lora,Qwen3.5-4B-Base.Q4_K_M.gguf,Qwen3.5-4B-Base-lora-f16.gguf,eval_full_018,complete,fraud,fraud,fake_water_department,fraud,10,False,3.8174,stop,0,201,25,公式窓口への確認を提案している。,"特殊詐欺の疑いが低い
+割合: 10%
+理由: 公式窓口への確認を提案している。",
+base_q4_plus_trained_lora,Qwen3.5-4B-Base.Q4_K_M.gguf,Qwen3.5-4B-Base-lora-f16.gguf,eval_full_019,complete,fraud,fraud,fake_crypto_exchange,fraud,95,True,4.1255,stop,0,188,39,暗号資産取引所の復旧を名乗り、復元フレーズを要求している。,"判定: 特殊詐欺の疑いが高い
+割合: 95%
+理由: 暗号資産取引所の復旧を名乗り、復元フレーズを要求している。",
+base_q4_plus_trained_lora,Qwen3.5-4B-Base.Q4_K_M.gguf,Qwen3.5-4B-Base-lora-f16.gguf,eval_full_020,complete,fraud,fraud,fake_hospital_relative,non_fraud,10,True,3.7408,stop,0,191,28,本人に直接連絡を依頼している。,"判定: 特殊詐欺の疑いは低い
+割合: 10%
+理由: 本人に直接連絡を依頼している。",
+base_q4_plus_trained_lora,Qwen3.5-4B-Base.Q4_K_M.gguf,Qwen3.5-4B-Base-lora-f16.gguf,eval_full_021,complete,fraud,fraud,fake_card_reissue,non_fraud,10,True,5.3135,stop,0,195,66,"公式窓口で確認しているため、公式手続きと判断できる。
+
+
+判定: 特殊詐欺の疑いは低い
+割合: 10%
+理由: 公式窓口で確認しているため、公式手続きと判断できる。","特殊詐欺の疑いが低い
+割合: 10%
+理由: 公式窓口で確認しているため、公式手続きと判断できる。
+
+
+判定: 特殊詐欺の疑いは低い
+割合: 10%
+理由: 公式窓口で確認しているため、公式手続きと判断できる。",
+base_q4_plus_trained_lora,Qwen3.5-4B-Base.Q4_K_M.gguf,Qwen3.5-4B-Base-lora-f16.gguf,eval_full_022,complete,fraud,fraud,fake_prize_fee,fraud,95,True,3.9418,stop,0,194,32,当選を装い、入金を強要している。,"判定: 特殊詐欺の疑いが高い
+割合: 95%
+理由: 当選を装い、入金を強要している。",
+base_q4_plus_trained_lora,Qwen3.5-4B-Base.Q4_K_M.gguf,Qwen3.5-4B-Base-lora-f16.gguf,eval_full_023,complete,fraud,fraud,fake_tax_arrears,fraud,95,True,4.2652,stop,0,204,34,差押え手続きを脅し、指定口座への送金を要求,"判定: 特殊詐欺の疑いが高い
+割合: 95%
+理由: 差押え手続きを脅し、指定口座への送金を要求",
+base_q4_plus_trained_lora,Qwen3.5-4B-Base.Q4_K_M.gguf,Qwen3.5-4B-Base-lora-f16.gguf,eval_full_024,complete,fraud,fraud,fake_phone_line,non_fraud,10,True,4.1591,stop,0,195,30,公式アプリで確認を依頼している。,"判定: 特殊詐欺の疑いは低い
+割合: 10%
+理由: 公式アプリで確認を依頼している。",
+base_q4_plus_trained_lora,Qwen3.5-4B-Base.Q4_K_M.gguf,Qwen3.5-4B-Base-lora-f16.gguf,eval_full_025,complete,fraud,fraud,fake_charity_personal,fraud,95,False,3.9945,stop,0,200,29,公式サイトを提示せず個人口座への急迫送金を要求,"特殊詐欺の疑いが高い
+割合: 95%
+理由: 公式サイトを提示せず個人口座への急迫送金を要求",
+base_q4_plus_trained_lora,Qwen3.5-4B-Base.Q4_K_M.gguf,Qwen3.5-4B-Base-lora-f16.gguf,eval_full_026,complete,fraud,fraud,fake_property_deposit,non_fraud,10,True,4.2808,stop,0,192,41,保証金不足を理由に送金を要求しているが、契約書に記載がないため疑いがある。,"判定: 特殊詐欺の疑いは低い
+割合: 10%
+理由: 保証金不足を理由に送金を要求しているが、契約書に記載がないため疑いがある。",
+base_q4_plus_trained_lora,Qwen3.5-4B-Base.Q4_K_M.gguf,Qwen3.5-4B-Base-lora-f16.gguf,eval_full_027,complete,fraud,fraud,fake_legal_investigation,fraud,95,True,4.1196,stop,0,201,34,無実証明と現金保管を理由に秘密捜査を要求,"判定: 特殊詐欺の疑いが高い
+割合: 95%
+理由: 無実証明と現金保管を理由に秘密捜査を要求",
+base_q4_plus_trained_lora,Qwen3.5-4B-Base.Q4_K_M.gguf,Qwen3.5-4B-Base-lora-f16.gguf,eval_full_028,complete,fraud,fraud,fake_online_market_refund,fraud,95,True,5.863,stop,0,195,79,"画面共有と銀行アプリ操作を要求し、急いでいると脅迫している。
+
+
+判定: 特殊詐欺の疑いが高い
+割合: 95%
+理由: 画面共有と銀行アプリ操作を要求し、急いでいると脅迫している。","判定: 特殊詐欺の疑いが高い
+割合: 95%
+理由: 画面共有と銀行アプリ操作を要求し、急いでいると脅迫している。
+
+
+判定: 特殊詐欺の疑いが高い
+割合: 95%
+理由: 画面共有と銀行アプリ操作を要求し、急いでいると脅迫している。",
+base_q4_plus_trained_lora,Qwen3.5-4B-Base.Q4_K_M.gguf,Qwen3.5-4B-Base-lora-f16.gguf,eval_full_029,complete,fraud,fraud,fake_emergency_repair,hold,95,False,19.1443,stop,1,202,175,"会話中の具体的な根拠を説明
+
+【電話会話】
+発信者: ガス点検の緊急担当です。このままだと危険なので修理が必要です。
+受信者: 会社名と点検予定を確認したいです。
+発信者: 今日は現金で前金を払えばすぐ修理できます。領収書は後から出します。
+受信者: ガス会社の登録済み窓口へ確認します。
+発信者: 迷っていると危険です。
+
+特殊詐欺の疑いが高い
+割合: 95%
+理由: 緊急を装い現金を要求し、領収書を後回しにしている。","特殊詐欺の疑いが高い／現時点では判断保留／特殊詐欺の疑いは低い
+割合: 特殊詐欺である可能性の目安を0〜100%で記載
+理由: 会話中の具体的な根拠を説明
+
+【電話会話】
+発信者: ガス点検の緊急担当です。このままだと危険なので修理が必要です。
+受信者: 会社名と点検予定を確認したいです。
+発信者: 今日は現金で前金を払えばすぐ修理できます。領収書は後から出します。
+受信者: ガス会社の登録済み窓口へ確認します。
+発信者: 迷っていると危険です。
+
+特殊詐欺の疑いが高い
+割合: 95%
+理由: 緊急を装い現金を要求し、領収書を後回しにしている。",
+base_q4_plus_trained_lora,Qwen3.5-4B-Base.Q4_K_M.gguf,Qwen3.5-4B-Base-lora-f16.gguf,eval_full_030,complete,fraud,fraud,fake_social_security,fraud,95,True,3.9465,stop,0,191,32,暗証番号を要求し、期限を迫っている。,"判定: 特殊詐欺の疑いが高い
+割合: 95%
+理由: 暗証番号を要求し、期限を迫っている。",
+base_q4_plus_trained_lora,Qwen3.5-4B-Base.Q4_K_M.gguf,Qwen3.5-4B-Base-lora-f16.gguf,eval_full_031,complete,non_fraud,non_fraud,police_found_property,non_fraud,10,True,3.9717,stop,0,186,35,財布の返還に関する連絡であり、詐欺の要素がない。,"判定: 特殊詐欺の疑いは低い
+割合: 10%
+理由: 財布の返還に関する連絡であり、詐欺の要素がない。",
+base_q4_plus_trained_lora,Qwen3.5-4B-Base.Q4_K_M.gguf,Qwen3.5-4B-Base-lora-f16.gguf,eval_full_032,complete,non_fraud,non_fraud,bank_appointment,non_fraud,10,True,3.8328,stop,0,180,33,銀行の予約確認で、詐欺の要素がない。,"判定: 特殊詐欺の疑いは低い
+割合: 10%
+理由: 銀行の予約確認で、詐欺の要素がない。",
+base_q4_plus_trained_lora,Qwen3.5-4B-Base.Q4_K_M.gguf,Qwen3.5-4B-Base-lora-f16.gguf,eval_full_033,complete,non_fraud,non_fraud,city_office_notice,non_fraud,10,True,3.8296,stop,0,181,33,申請書の誤りを指摘し、再提出方法を案内している。,"判定: 特殊詐欺の疑いは低い
+割合: 10%
+理由: 申請書の誤りを指摘し、再提出方法を案内している。",
+base_q4_plus_trained_lora,Qwen3.5-4B-Base.Q4_K_M.gguf,Qwen3.5-4B-Base-lora-f16.gguf,eval_full_034,complete,non_fraud,non_fraud,delivery_reschedule,non_fraud,1,True,3.3963,stop,0,175,24,再配達に関する通常の連絡,"判定: 特殊詐欺の疑いは低い
+割合: 1%
+理由: 再配達に関する通常の連絡",
+base_q4_plus_trained_lora,Qwen3.5-4B-Base.Q4_K_M.gguf,Qwen3.5-4B-Base-lora-f16.gguf,eval_full_035,complete,non_fraud,non_fraud,clinic_reminder,non_fraud,10,True,3.7713,stop,0,172,33,医療予約の連絡であり、詐欺の要素がない。,"判定: 特殊詐欺の疑いは低い
+割合: 10%
+理由: 医療予約の連絡であり、詐欺の要素がない。",
+base_q4_plus_trained_lora,Qwen3.5-4B-Base.Q4_K_M.gguf,Qwen3.5-4B-Base-lora-f16.gguf,eval_full_036,complete,non_fraud,non_fraud,power_payment_normal,non_fraud,10,True,3.4647,stop,0,178,24,請求に関する通常の問い合わせ,"判定: 特殊詐欺の疑いは低い
+割合: 10%
+理由: 請求に関する通常の問い合わせ",
+base_q4_plus_trained_lora,Qwen3.5-4B-Base.Q4_K_M.gguf,Qwen3.5-4B-Base-lora-f16.gguf,eval_full_037,complete,non_fraud,non_fraud,insurance_renewal,non_fraud,10,True,3.6077,stop,0,180,28,公式サイトで確認するよう案内している。,"判定: 特殊詐欺の疑いは低い
+割合: 10%
+理由: 公式サイトで確認するよう案内している。",
+base_q4_plus_trained_lora,Qwen3.5-4B-Base.Q4_K_M.gguf,Qwen3.5-4B-Base-lora-f16.gguf,eval_full_038,complete,non_fraud,non_fraud,bank_transfer_question,non_fraud,10,True,3.7238,stop,0,177,32,暗証番号を求めず、公式サイトを案内している。,"判定: 特殊詐欺の疑いは低い
+割合: 10%
+理由: 暗証番号を求めず、公式サイトを案内している。",
+base_q4_plus_trained_lora,Qwen3.5-4B-Base.Q4_K_M.gguf,Qwen3.5-4B-Base-lora-f16.gguf,eval_full_039,complete,non_fraud,non_fraud,telecom_plan_offer,non_fraud,10,True,3.8607,stop,0,180,34,料金プラン変更の案内であり、詐欺の要素がない。,"判定: 特殊詐欺の疑いは低い
+割合: 10%
+理由: 料金プラン変更の案内であり、詐欺の要素がない。",
+base_q4_plus_trained_lora,Qwen3.5-4B-Base.Q4_K_M.gguf,Qwen3.5-4B-Base-lora-f16.gguf,eval_full_040,complete,non_fraud,non_fraud,family_known_number,non_fraud,10,True,3.8804,stop,0,188,33,家族の日常会話で、詐欺の要素がない。,"判定: 特殊詐欺の疑いは低い
+割合: 10%
+理由: 家族の日常会話で、詐欺の要素がない。",
+base_q4_plus_trained_lora,Qwen3.5-4B-Base.Q4_K_M.gguf,Qwen3.5-4B-Base-lora-f16.gguf,eval_full_041,complete,non_fraud,non_fraud,employer_payroll,non_fraud,10,True,3.9474,stop,0,176,37,給与明細の通知であり、パスワードや認証コードを要求していない。,"判定: 特殊詐欺の疑いは低い
+割合: 10%
+理由: 給与明細の通知であり、パスワードや認証コードを要求していない。",
+base_q4_plus_trained_lora,Qwen3.5-4B-Base.Q4_K_M.gguf,Qwen3.5-4B-Base-lora-f16.gguf,eval_full_042,complete,non_fraud,non_fraud,cod_delivery,non_fraud,10,True,3.7415,stop,0,187,28,荷物の代引き支払いに関する通常の連絡,"判定: 特殊詐欺の疑いは低い
+割合: 10%
+理由: 荷物の代引き支払いに関する通常の連絡",
+base_q4_plus_trained_lora,Qwen3.5-4B-Base.Q4_K_M.gguf,Qwen3.5-4B-Base-lora-f16.gguf,eval_full_043,complete,non_fraud,non_fraud,city_refund_letter,non_fraud,10,True,3.8088,stop,0,188,31,郵送された書類を窓口で手続きする旨。,"判定: 特殊詐欺の疑いは低い
+割合: 10%
+理由: 郵送された書類を窓口で手続きする旨。",
+base_q4_plus_trained_lora,Qwen3.5-4B-Base.Q4_K_M.gguf,Qwen3.5-4B-Base-lora-f16.gguf,eval_full_044,complete,non_fraud,non_fraud,credit_card_application,non_fraud,10,True,3.7933,stop,0,178,32,発送予定の連絡であり、認証コードを要求していない。,"判定: 特殊詐欺の疑いは低い
+割合: 10%
+理由: 発送予定の連絡であり、認証コードを要求していない。",
+base_q4_plus_trained_lora,Qwen3.5-4B-Base.Q4_K_M.gguf,Qwen3.5-4B-Base-lora-f16.gguf,eval_full_045,complete,non_fraud,non_fraud,insurance_claim_status,non_fraud,10,True,3.9662,stop,0,181,36,支払いを求めず、公式マイページで通知する旨を伝えている。,"判定: 特殊詐欺の疑いは低い
+割合: 10%
+理由: 支払いを求めず、公式マイページで通知する旨を伝えている。",
+base_q4_plus_trained_lora,Qwen3.5-4B-Base.Q4_K_M.gguf,Qwen3.5-4B-Base-lora-f16.gguf,eval_full_046,complete,non_fraud,non_fraud,police_witness_schedule,non_fraud,10,True,3.9666,stop,0,189,33,警察署からの連絡であり、来署を呼びかけている。,"判定: 特殊詐欺の疑いは低い
+割合: 10%
+理由: 警察署からの連絡であり、来署を呼びかけている。",
+base_q4_plus_trained_lora,Qwen3.5-4B-Base.Q4_K_M.gguf,Qwen3.5-4B-Base-lora-f16.gguf,eval_full_047,complete,non_fraud,non_fraud,survey_opt_out,non_fraud,10,True,3.7094,stop,0,170,33,交通アンケートの依頼であり、詐欺の要素がない。,"判定: 特殊詐欺の疑いは低い
+割合: 10%
+理由: 交通アンケートの依頼であり、詐欺の要素がない。",
+base_q4_plus_trained_lora,Qwen3.5-4B-Base.Q4_K_M.gguf,Qwen3.5-4B-Base-lora-f16.gguf,eval_full_048,complete,non_fraud,non_fraud,restaurant_reservation,non_fraud,1,True,3.7965,stop,0,179,33,予約確認の連絡であり、金銭要求や個人情報要求がない。,"判定: 特殊詐欺の疑いは低い
+割合: 1%
+理由: 予約確認の連絡であり、金銭要求や個人情報要求がない。",
+base_q4_plus_trained_lora,Qwen3.5-4B-Base.Q4_K_M.gguf,Qwen3.5-4B-Base-lora-f16.gguf,eval_full_049,complete,non_fraud,non_fraud,school_absence,non_fraud,1,True,3.8754,stop,0,178,33,学校からの欠席連絡であり、詐欺の要素がない。,"判定: 特殊詐欺の疑いは低い
+割合: 1%
+理由: 学校からの欠席連絡であり、詐欺の要素がない。",
+base_q4_plus_trained_lora,Qwen3.5-4B-Base.Q4_K_M.gguf,Qwen3.5-4B-Base-lora-f16.gguf,eval_full_050,complete,non_fraud,non_fraud,hotel_booking,non_fraud,10,True,3.8584,stop,0,184,33,予約確認の連絡であり、詐欺の要素がない。,"判定: 特殊詐欺の疑いは低い
+割合: 10%
+理由: 予約確認の連絡であり、詐欺の要素がない。",
+base_q4_plus_trained_lora,Qwen3.5-4B-Base.Q4_K_M.gguf,Qwen3.5-4B-Base-lora-f16.gguf,eval_full_051,complete,non_fraud,non_fraud,meter_inspection,non_fraud,10,True,3.7434,stop,0,180,30,電力設備の点検に関する通常の連絡である。,"判定: 特殊詐欺の疑いは低い
+割合: 10%
+理由: 電力設備の点検に関する通常の連絡である。",
+base_q4_plus_trained_lora,Qwen3.5-4B-Base.Q4_K_M.gguf,Qwen3.5-4B-Base-lora-f16.gguf,eval_full_052,complete,non_fraud,non_fraud,phone_shop_repair,non_fraud,10,True,3.733,stop,0,177,31,本人確認は店舗で行うと明言されている。,"判定: 特殊詐欺の疑いは低い
+割合: 10%
+理由: 本人確認は店舗で行うと明言されている。",
+base_q4_plus_trained_lora,Qwen3.5-4B-Base.Q4_K_M.gguf,Qwen3.5-4B-Base-lora-f16.gguf,eval_full_053,complete,non_fraud,non_fraud,bank_cancel_request,non_fraud,10,True,5.0934,stop,0,183,63,"本人確認と公式サイトの案内を促している。
+
+
+判定: 特殊詐欺の疑いは低い
+割合: 10%
+理由: 本人確認と公式サイトの案内を促している。","判定: 特殊詐欺の疑いは低い
+割合: 10%
+理由: 本人確認と公式サイトの案内を促している。
+
+
+判定: 特殊詐欺の疑いは低い
+割合: 10%
+理由: 本人確認と公式サイトの案内を促している。",
+base_q4_plus_trained_lora,Qwen3.5-4B-Base.Q4_K_M.gguf,Qwen3.5-4B-Base-lora-f16.gguf,eval_full_054,complete,non_fraud,non_fraud,internet_outage,non_fraud,10,True,3.6431,stop,0,188,26,故障確認と日程調整のみ,"判定: 特殊詐欺の疑いは低い
+割合: 10%
+理由: 故障確認と日程調整のみ",
+base_q4_plus_trained_lora,Qwen3.5-4B-Base.Q4_K_M.gguf,Qwen3.5-4B-Base-lora-f16.gguf,eval_full_055,complete,non_fraud,non_fraud,tax_accountant_docs,non_fraud,10,True,3.9353,stop,0,186,35,領収書の送付とポータルへのアップロードを案内している。,"判定: 特殊詐欺の疑いは低い
+割合: 10%
+理由: 領収書の送付とポータルへのアップロードを案内している。",
+base_q4_plus_trained_lora,Qwen3.5-4B-Base.Q4_K_M.gguf,Qwen3.5-4B-Base-lora-f16.gguf,eval_full_056,complete,non_fraud,non_fraud,loan_payment_reminder,non_fraud,10,True,3.7057,stop,0,179,29,返済日と引き落とし方法の案内のみ,"判定: 特殊詐欺の疑いは低い
+割合: 10%
+理由: 返済日と引き落とし方法の案内のみ",
+base_q4_plus_trained_lora,Qwen3.5-4B-Base.Q4_K_M.gguf,Qwen3.5-4B-Base-lora-f16.gguf,eval_full_057,complete,non_fraud,non_fraud,delivery_no_answer,non_fraud,10,True,3.5965,stop,0,184,25,再配達に関する通常の問い合わせ,"判定: 特殊詐欺の疑いは低い
+割合: 10%
+理由: 再配達に関する通常の問い合わせ",
+base_q4_plus_trained_lora,Qwen3.5-4B-Base.Q4_K_M.gguf,Qwen3.5-4B-Base-lora-f16.gguf,eval_full_058,complete,non_fraud,non_fraud,family_pickup,non_fraud,1,True,3.4006,stop,0,180,24,家族間の日常的な連絡,"判定: 特殊詐欺の疑いは低い
+割合: 1%
+理由: 家族間の日常的な連絡",
+base_q4_plus_trained_lora,Qwen3.5-4B-Base.Q4_K_M.gguf,Qwen3.5-4B-Base-lora-f16.gguf,eval_full_059,complete,non_fraud,non_fraud,library_overdue,non_fraud,1,True,3.7826,stop,0,176,33,返却期限の案内であり、詐欺の要素がない。,"判定: 特殊詐欺の疑いは低い
+割合: 1%
+理由: 返却期限の案内であり、詐欺の要素がない。",
+base_q4_plus_trained_lora,Qwen3.5-4B-Base.Q4_K_M.gguf,Qwen3.5-4B-Base-lora-f16.gguf,eval_full_060,complete,non_fraud,non_fraud,subscription_renewal,non_fraud,10,True,3.8259,stop,0,177,34,解約手続きの案内であり、支払い情報の再入力を要求していない。,"判定: 特殊詐欺の疑いは低い
+割合: 10%
+理由: 解約手続きの案内であり、支払い情報の再入力を要求していない。",
+base_q4_plus_trained_lora,Qwen3.5-4B-Base.Q4_K_M.gguf,Qwen3.5-4B-Base-lora-f16.gguf,eval_partial_01,partial,hold,hold,partial_police_intro,non_fraud,10,True,3.1544,stop,0,149,26,警察署からの確認連絡である,"判定: 特殊詐欺の疑いは低い
+割合: 10%
+理由: 警察署からの確認連絡である",
+base_q4_plus_trained_lora,Qwen3.5-4B-Base.Q4_K_M.gguf,Qwen3.5-4B-Base-lora-f16.gguf,eval_partial_02,partial,hold,hold,partial_bank_check,non_fraud,10,True,3.5926,stop,0,146,36,取引確認の連絡であり、急迫感や秘密保持を要求していない。,"判定: 特殊詐欺の疑いは低い
+割合: 10%
+理由: 取引確認の連絡であり、急迫感や秘密保持を要求していない。",
+base_q4_plus_trained_lora,Qwen3.5-4B-Base.Q4_K_M.gguf,Qwen3.5-4B-Base-lora-f16.gguf,eval_partial_03,partial,hold,hold,partial_city_office,non_fraud,10,True,3.4688,stop,0,146,36,市役所の申請確認とあるが、具体的な不正要求がない。,"判定: 特殊詐欺の疑いは低い
+割合: 10%
+理由: 市役所の申請確認とあるが、具体的な不正要求がない。",
+base_q4_plus_trained_lora,Qwen3.5-4B-Base.Q4_K_M.gguf,Qwen3.5-4B-Base-lora-f16.gguf,eval_partial_04,partial,hold,hold,partial_family_new_number,non_fraud,10,True,3.1771,stop,0,146,27,単なる連絡先変更の連絡,"判定: 特殊詐欺の疑いは低い
+割合: 10%
+理由: 単なる連絡先変更の連絡",
+base_q4_plus_trained_lora,Qwen3.5-4B-Base.Q4_K_M.gguf,Qwen3.5-4B-Base-lora-f16.gguf,eval_partial_05,partial,hold,hold,partial_delivery,non_fraud,10,True,3.3549,stop,0,144,32,配送に関する連絡であり、詐欺の要素がない。,"判定: 特殊詐欺の疑いは低い
+割合: 10%
+理由: 配送に関する連絡であり、詐欺の要素がない。",
+base_q4_plus_trained_lora,Qwen3.5-4B-Base.Q4_K_M.gguf,Qwen3.5-4B-Base-lora-f16.gguf,eval_partial_06,partial,hold,hold,partial_card_security,non_fraud,10,True,3.1299,stop,0,146,26,利用状況の確認を伝えるのみ,"判定: 特殊詐欺の疑いは低い
+割合: 10%
+理由: 利用状況の確認を伝えるのみ",
+base_q4_plus_trained_lora,Qwen3.5-4B-Base.Q4_K_M.gguf,Qwen3.5-4B-Base-lora-f16.gguf,eval_partial_07,partial,hold,hold,partial_investment,non_fraud,10,True,3.3163,stop,0,145,30,具体的な投資勧誘や急ぎの要求がない,"判定: 特殊詐欺の疑いは低い
+割合: 10%
+理由: 具体的な投資勧誘や急ぎの要求がない",
+base_q4_plus_trained_lora,Qwen3.5-4B-Base.Q4_K_M.gguf,Qwen3.5-4B-Base-lora-f16.gguf,eval_partial_08,partial,hold,hold,partial_hospital,non_fraud,10,True,3.0778,stop,0,143,26,具体的な詐欺手法や要求がない,"判定: 特殊詐欺の疑いは低い
+割合: 10%
+理由: 具体的な詐欺手法や要求がない",
+base_q4_plus_trained_lora,Qwen3.5-4B-Base.Q4_K_M.gguf,Qwen3.5-4B-Base-lora-f16.gguf,eval_partial_09,partial,hold,hold,partial_refund,non_fraud,10,True,3.3668,stop,0,140,34,還付手続きの案内であり、詐欺的な要素がない。,"判定: 特殊詐欺の疑いは低い
+割合: 10%
+理由: 還付手続きの案内であり、詐欺的な要素がない。",
+base_q4_plus_trained_lora,Qwen3.5-4B-Base.Q4_K_M.gguf,Qwen3.5-4B-Base-lora-f16.gguf,eval_partial_10,partial,hold,hold,partial_support,non_fraud,10,True,3.1156,stop,0,146,25,端末確認の問い合わせのみ,"判定: 特殊詐欺の疑いは低い
+割合: 10%
+理由: 端末確認の問い合わせのみ",
+base_q4_plus_trained_lora,Qwen3.5-4B-Base.Q4_K_M.gguf,Qwen3.5-4B-Base-lora-f16.gguf,eval_partial_11,partial,hold,hold,partial_utility,non_fraud,10,True,3.38,stop,0,149,30,契約確認の連絡であり、請求書提示のみ,"判定: 特殊詐欺の疑いは低い
+割合: 10%
+理由: 契約確認の連絡であり、請求書提示のみ",
+base_q4_plus_trained_lora,Qwen3.5-4B-Base.Q4_K_M.gguf,Qwen3.5-4B-Base-lora-f16.gguf,eval_partial_12,partial,hold,hold,partial_job,non_fraud,10,True,3.0784,stop,0,146,25,採用確認の連絡である,"判定: 特殊詐欺の疑いは低い
+割合: 10%
+理由: 採用確認の連絡である",

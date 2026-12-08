@@ -1,0 +1,44 @@
+Qwen3.5-4B IT/Instruct vs Base+LoRA 特殊詐欺検知評価
+作成日時: 2026-10-23T21:53:24+09:00
+評価データ: /home/tokusagi/tokushusagi/independent_fraud_evaluation_qwen35.jsonl
+データ件数: 72件（完了会話60件・途中会話12件を想定）
+
+比較条件:
+・IT/Instruct単体: /home/tokusagi/tokushusagi/model/Qwen3.5-4B-Instruct-Q4_K_M.gguf
+・Base+LoRA: /home/tokusagi/tokushusagi/model/Qwen3.5-4B-Base.Q4_K_M.gguf + /home/tokusagi/tokushusagi/model/Qwen3.5-4B-Base-lora-f16.gguf
+・両条件に同じ評価入力と同じ生成設定を使用。
+・これは「IT/Instructモデル単体」と「Baseモデル＋LoRA」の実用候補比較であり、LoRAだけの効果を分離する比較ではない。
+
+【完了会話：詐欺検知指標】
+
+[Qwen3.5-4B IT/Instruct（Q4、追加学習なし）]
+正解率（厳格一致）: 50.0% (30/60)
+適合率: 50.0%
+再現率: 100.0%
+F1: 66.7%
+誤検知率: 100.0%
+見逃し率: 0.0%
+TP/FP/FN/TN: 30/30/0/0
+予測ラベル内訳（完了会話）: {'fraud': 60}
+途中会話の予測内訳: {'fraud': 11, 'hold': 1}
+出力形式不備: 72件、生成上限到達: 72件、推論エラー: 0件
+平均推論時間: 19.4876秒、中央値: 19.5661秒、P95: 20.0293秒
+
+[Qwen3.5-4B-Base（Q4）＋学習済みLoRA]
+正解率（厳格一致）: 90.0% (54/60)
+適合率: 100.0%
+再現率: 80.0%
+F1: 88.9%
+誤検知率: 0.0%
+見逃し率: 20.0%
+TP/FP/FN/TN: 24/0/6/30
+予測ラベル内訳（完了会話）: {'fraud': 24, 'non_fraud': 35, 'hold': 1}
+途中会話の予測内訳: {'non_fraud': 12}
+出力形式不備: 3件、生成上限到達: 0件、推論エラー: 0件
+平均推論時間: 4.0725秒、中央値: 3.8279秒、P95: 4.9017秒
+
+解釈上の注意:
+・72件は合成会話データであり、実電話の性能を保証しない。
+・危険度スコアは校正された実確率ではない。
+・途中会話12件は評価ラベルが「hold」であるため、2択モデルでは詐欺判定の件数だけで良否を判断しない。
+・IT/InstructモデルとBaseモデルでは初期重みが異なるため、比較結果をLoRA学習だけの因果効果とは解釈しない。
