@@ -1,0 +1,15 @@
+﻿gold,id,line,no_rag_completion_tokens,no_rag_content,no_rag_error,no_rag_finish_reason,no_rag_prediction,no_rag_prompt_tokens,no_rag_total_tokens,rag_completion_tokens,rag_content,rag_error,rag_finish_reason,rag_prediction,rag_prompt_tokens,rag_total_tokens,retrieved_ids,retrieved_scores
+fraud,sakura_police_2024_11_case_01,1,7,"<think>
+
+</think>
+
+fraud",,stop,fraud,1682,1689,3,fraud,,stop,fraud,2513,2516,news_0544_case_a;news_0590_case_a;news_0557_case_a,0.854828;0.853666;0.840447
+fraud,matsudo_station_company_cash_2017_case_10_1,2,3,fraud,,stop,fraud,561,564,3,fraud,,stop,fraud,1356,1359,news_0544_case_a;news_0557_case_a;news_0575_case_a,0.847298;0.840748;0.838723
+fraud,funabashi_medical_refund_2023_case,3,3,fraud,,stop,fraud,1099,1102,3,fraud,,stop,fraud,1894,1897,news_0575_case_a;news_0557_case_a;news_0544_case_a,0.867193;0.858938;0.841587
+fraud,abiko_bank_atm_refund_2016_case_7,4,7,"<think>
+
+</think>
+
+fraud",,stop,fraud,1828,1835,3,fraud,,stop,fraud,2623,2626,news_0557_case_a;news_0575_case_a;news_0544_case_a,0.878306;0.871997;0.859251
+fraud,nagareyama_lost_mobile_pretext_2020_case_1,5,3,fraud,,stop,fraud,788,791,2,normal,,stop,normal,1604,1606,news_0544_case_a;news_0575_case_a;news_0590_case_a,0.849341;0.83951;0.838576
+fraud,nagareyama_police_impersonation_2020_card_case,6,3,fraud,,stop,fraud,640,643,3,fraud,,stop,fraud,1471,1474,news_0544_case_a;news_0590_case_a;news_0557_case_a,0.864993;0.860257;0.851963

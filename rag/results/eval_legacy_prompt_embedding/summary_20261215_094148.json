@@ -1,0 +1,73 @@
+{
+  "data": "test_mixed_eval.jsonl",
+  "knowledge_base": "rag/rag_knowledge_base.jsonl",
+  "model": "Qwen3.5-4B-ZenSagi-Q6_K",
+  "mode": "both",
+  "prompt_api_condition": {
+    "system_prompt": "legacy SYSTEM_TEXT (same as evaluate_q6k_rag.py)",
+    "user_prompt": "legacy no-RAG/RAG prompt layout",
+    "temperature": 0,
+    "top_p": 1.0,
+    "max_tokens": 8,
+    "thinking": false,
+    "parser": "legacy first standalone fraud/normal match"
+  },
+  "retrieval": {
+    "method": "multilingual-E5 embedding cosine similarity",
+    "embedding_model": "intfloat/multilingual-e5-base",
+    "device": "cpu",
+    "document_prefix": "passage: ",
+    "query_prefix": "query: ",
+    "top_k": 3,
+    "min_score": 0.5,
+    "docs_total": 7,
+    "cases_with_context": 102,
+    "coverage": 1.0,
+    "mean_retrieved_score": 0.8403635426284441,
+    "document_retrieval_counts": {
+      "news_0557_case_a": 75,
+      "news_0575_case_a": 63,
+      "news_0517_case_a": 50,
+      "news_0544_case_a": 47,
+      "news_0581_case_a": 12,
+      "news_0527_case_a": 25,
+      "news_0590_case_a": 34
+    },
+    "overlap_docs_excluded": 0
+  },
+  "elapsed_seconds": 6.9687559604644775,
+  "cases": 102,
+  "no_rag_metrics": {
+    "total": 102,
+    "correct": 0,
+    "TP": 0,
+    "FP": 0,
+    "FN": 51,
+    "TN": 0,
+    "unknown": 102,
+    "accuracy": 0.0,
+    "precision_fraud": 0.0,
+    "recall_fraud": 0.0,
+    "f1_fraud": 0.0
+  },
+  "rag_metrics": {
+    "total": 102,
+    "correct": 0,
+    "TP": 0,
+    "FP": 0,
+    "FN": 51,
+    "TN": 0,
+    "unknown": 102,
+    "accuracy": 0.0,
+    "precision_fraud": 0.0,
+    "recall_fraud": 0.0,
+    "f1_fraud": 0.0
+  },
+  "delta_rag_minus_no_rag": {
+    "accuracy": 0.0,
+    "precision_fraud": 0.0,
+    "recall_fraud": 0.0,
+    "f1_fraud": 0.0
+  },
+  "paired_changed_predictions": 0
+}
