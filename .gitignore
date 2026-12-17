@@ -3,3 +3,6 @@
 /qwen_healed_lora_weights
 /qwen_healed_lora
 *.gguf
+# Python
+__pycache__/
+*.py[cod]
