@@ -1,11 +1,11 @@
-"""Unit tests for fraud_eval_common (stdlib only): python -m unittest discover tests"""
+"""Unit tests for fraud_eval の共通処理 (stdlib only): python -m unittest discover tests"""
 import sys
 import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from fraud_eval_common import as_text, binary_metrics, extract_label, extract_text, norm_label  # noqa: E402
+from fraud_eval import as_text, binary_metrics, extract_label, extract_text, norm_label  # noqa: E402
 
 
 class NormLabelTest(unittest.TestCase):
